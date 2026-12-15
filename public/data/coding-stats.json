@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-15T16:22:22.165Z",
+  "lastSyncedAt": "2026-12-15T19:00:32.944Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -92,6 +92,14 @@
         "timestamp": 1797008400
       }
     ],
+    "currentStreak": 17,
+    "maxStreak": 17,
+    "highestRatedSolved": {
+      "name": "Equation",
+      "index": "B",
+      "contestId": 20,
+      "rating": 2000
+    },
     "uniqueAcceptedSampled": 162,
     "totalSubmissionsSampled": 271,
     "dailySubmissions": {
@@ -281,6 +289,38 @@
       "1797120000": 1,
       "1797206400": 1
     },
+    "topSolved": [
+      {
+        "title": "Maximum Product of Three Elements After One Replacement",
+        "titleSlug": "maximum-product-of-three-elements-after-one-replacement",
+        "difficulty": "Medium",
+        "timestamp": 1797096613
+      },
+      {
+        "title": "Replace Elements in an Array",
+        "titleSlug": "replace-elements-in-an-array",
+        "difficulty": "Medium",
+        "timestamp": 1797015747
+      },
+      {
+        "title": "Reverse Words in a String",
+        "titleSlug": "reverse-words-in-a-string",
+        "difficulty": "Medium",
+        "timestamp": 1796843373
+      },
+      {
+        "title": "Count Hills and Valleys in an Array",
+        "titleSlug": "count-hills-and-valleys-in-an-array",
+        "difficulty": "Easy",
+        "timestamp": 1797277074
+      },
+      {
+        "title": "Sum of All Odd Length Subarrays",
+        "titleSlug": "sum-of-all-odd-length-subarrays",
+        "difficulty": "Easy",
+        "timestamp": 1797186100
+      }
+    ],
     "contest": null
   }
 }

@@ -46,12 +46,30 @@ function computeLongestStreak(calendarMap) {
   return longest;
 }
 
+function computeCurrentStreak(calendarMap) {
+  const activeSet = new Set(
+    Object.entries(calendarMap)
+      .filter(([, count]) => Number(count) > 0)
+      .map(([ts]) => Math.floor(Number(ts) / 86400)),
+  );
+  if (activeSet.size === 0) return 0;
+  const today = Math.floor(Date.now() / 86400000);
+  let day = activeSet.has(today) ? today : activeSet.has(today - 1) ? today - 1 : -1;
+  if (day < 0) return 0;
+  let streak = 0;
+  while (activeSet.has(day)) {
+    streak += 1;
+    day -= 1;
+  }
+  return streak;
+}
+
 async function fetchCodeforces(prevCf) {
   try {
     const [infoRes, ratingRes, statusRes] = await Promise.all([
       fetchJson(`https://codeforces.com/api/user.info?handles=${CF_HANDLE}`),
       fetchJson(`https://codeforces.com/api/user.rating?handle=${CF_HANDLE}`),
-      fetchJson(`https://codeforces.com/api/user.status?handle=${CF_HANDLE}&from=1&count=300`),
+      fetchJson(`https://codeforces.com/api/user.status?handle=${CF_HANDLE}&from=1&count=1000`),
     ]);
 
     if (infoRes.status !== 'OK' || !infoRes.result?.[0]) {
@@ -75,11 +93,23 @@ async function fetchCodeforces(prevCf) {
     const acceptedSet = new Set();
     const dailySubmissions = {};
     const recentAccepted = [];
+    let highestRatedSolved = null;
 
     for (const sub of submissions) {
       const dayTs = Math.floor(sub.creationTimeSeconds / 86400) * 86400;
       dailySubmissions[dayTs] = (dailySubmissions[dayTs] ?? 0) + 1;
       if (sub.verdict === 'OK' && sub.problem) {
+        if (
+          typeof sub.problem.rating === 'number' &&
+          (!highestRatedSolved || sub.problem.rating > highestRatedSolved.rating)
+        ) {
+          highestRatedSolved = {
+            name: sub.problem.name,
+            index: sub.problem.index,
+            contestId: sub.problem.contestId ?? null,
+            rating: sub.problem.rating,
+          };
+        }
         const key = `${sub.problem.contestId ?? 'g'}-${sub.problem.index}-${sub.problem.name}`;
         if (!acceptedSet.has(key)) {
           acceptedSet.add(key);
@@ -97,6 +127,9 @@ async function fetchCodeforces(prevCf) {
       }
     }
 
+    const currentStreak = computeCurrentStreak(dailySubmissions);
+    const maxStreak = computeLongestStreak(dailySubmissions);
+
     return {
       status: 'LIVE',
       handle: user.handle,
@@ -106,6 +139,9 @@ async function fetchCodeforces(prevCf) {
       maxRank: user.maxRank ?? user.rank ?? 'unrated',
       contestsCount: contests.length,
       contests,
+      currentStreak,
+      maxStreak,
+      highestRatedSolved,
       uniqueAcceptedSampled: acceptedSet.size,
       totalSubmissionsSampled: submissions.length,
       dailySubmissions,
@@ -146,6 +182,12 @@ async function fetchLeetCode(prevLc) {
           rating
           globalRanking
         }
+        recentAcSubmissionList(username: $username, limit: 15) {
+          id
+          title
+          titleSlug
+          timestamp
+        }
       }
     `;
 
@@ -170,6 +212,53 @@ async function fetchLeetCode(prevLc) {
     const totalSubmissions = Object.values(rawCal).reduce((sum, n) => sum + Number(n), 0);
 
     const contest = data?.data?.userContestRanking;
+    const rawRecent = Array.isArray(data?.data?.recentAcSubmissionList)
+      ? data.data.recentAcSubmissionList
+      : [];
+
+    // Deduplicate recent accepted submissions and fetch their difficulty
+    const seenSlugs = new Set();
+    const uniqueRecent = [];
+    for (const item of rawRecent) {
+      if (!item?.titleSlug || seenSlugs.has(item.titleSlug)) continue;
+      seenSlugs.add(item.titleSlug);
+      uniqueRecent.push(item);
+      if (uniqueRecent.length >= 10) break;
+    }
+
+    const diffQuery = `query($slug: String!) { question(titleSlug: $slug) { difficulty } }`;
+    const solvedWithDiff = await Promise.all(
+      uniqueRecent.map(async (item) => {
+        try {
+          const qRes = await fetchJson('https://leetcode.com/graphql', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Referer: 'https://leetcode.com/',
+            },
+            body: JSON.stringify({ query: diffQuery, variables: { slug: item.titleSlug } }),
+          });
+          return {
+            title: item.title,
+            titleSlug: item.titleSlug,
+            difficulty: qRes?.data?.question?.difficulty ?? 'Solved',
+            timestamp: Number(item.timestamp),
+          };
+        } catch {
+          return {
+            title: item.title,
+            titleSlug: item.titleSlug,
+            difficulty: 'Solved',
+            timestamp: Number(item.timestamp),
+          };
+        }
+      }),
+    );
+
+    const diffRank = { Hard: 0, Medium: 1, Easy: 2, Solved: 3 };
+    const topSolved = [...solvedWithDiff]
+      .sort((a, b) => (diffRank[a.difficulty] ?? 3) - (diffRank[b.difficulty] ?? 3) || b.timestamp - a.timestamp)
+      .slice(0, 5);
 
     return {
       status: 'LIVE',
@@ -186,6 +275,7 @@ async function fetchLeetCode(prevLc) {
       totalActiveDays: user.userCalendar?.totalActiveDays ?? 0,
       activeYears: user.userCalendar?.activeYears ?? [],
       submissionCalendar: rawCal,
+      topSolved,
       contest: contest
         ? {
             attended: contest.attendedContestsCount,

@@ -503,11 +503,11 @@ a {
   transform: none;
 }
 
-/* Scroll reveal: opacity + transform only, ease-out */
+/* Scroll reveal: opacity + subtle scale + transform, ease-entrance */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition: opacity var(--dur-slow) var(--ease-entrance), transform var(--dur-slow) var(--ease-entrance);
   transition-delay: var(--delay, 0ms);
 }
 .reveal.is-in {
@@ -2826,12 +2826,18 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
+.lab-bento > .reveal {
+  height: 100%;
+  min-width: 0;
+}
 .lab-span-2 {
   grid-column: span 2;
 }
 .lab-panel {
   position: relative;
   height: 100%;
+  min-width: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   padding: clamp(22px, 2.6vw, 30px);
@@ -2906,6 +2912,11 @@ a {
   font-size: 10.5px;
   letter-spacing: 0.04em;
   color: var(--soft);
+}
+.lab-kpi-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .lab-chart-wrap {
@@ -3054,6 +3065,41 @@ a {
   height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+.lab-lc-solved {
+  margin-bottom: 18px;
+  min-width: 0;
+}
+.lab-lc-list {
+  gap: 8px;
+}
+.lab-lc-list li {
+  min-width: 0;
+}
+.lab-lc-list .lab-recent-name {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.lab-diff-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.lab-diff-tag--easy {
+  color: #15803d;
+  background: rgba(22, 163, 74, 0.1);
+}
+.lab-diff-tag--medium {
+  color: #b45309;
+  background: rgba(217, 119, 6, 0.12);
+}
+.lab-diff-tag--hard {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.1);
 }
 .lab-streak-row {
   margin-top: auto;
@@ -3243,6 +3289,158 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .lab-rating-line {
     stroke-dashoffset: 0;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Vante-inspired Featured Projects Scroll Ribbon
+   ========================================================================== */
+.ribbon-track {
+  position: relative;
+  height: 280vh;
+  height: 280svh;
+  margin-bottom: clamp(48px, 7vw, 88px);
+}
+.ribbon-stage {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.ribbon-hl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7.2vw, 7.6rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--warm);
+  opacity: 0.16;
+  pointer-events: none;
+  will-change: transform;
+}
+.ribbon-hl--1 {
+  top: calc(50% - 0.98em);
+}
+.ribbon-hl--2 {
+  top: calc(50% + 0.04em);
+}
+.ribbon-hl--1 span {
+  display: inline-block;
+  margin-right: 12vw;
+}
+.ribbon-hl--2 span {
+  display: inline-block;
+  margin-left: 12vw;
+}
+.ribbon-cap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+}
+.ribbon-rule {
+  position: absolute;
+  left: 4vw;
+  right: 4vw;
+  top: 50%;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+.ribbon-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ribbon-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--warm);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   Enhanced Section Micro-Interactions & Staggered Lists
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  .achievement-card:hover,
+  .hack-card:hover,
+  .cert-card:hover,
+  .skill-card--group:hover,
+  .lab-panel:hover {
+    transform: translate3d(0, -4px, 0);
+    background: var(--glass-bg-strong);
+    box-shadow: var(--glass-shadow-hover);
+  }
+}
+
+.lab-recent-list li {
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+.lab-recent-list li:hover {
+  transform: translate3d(4px, 0, 0);
+  background: #ffffff;
+}
+
+.reveal .tech-list li {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+}
+.reveal.is-in .tech-list li {
+  opacity: 1;
+  transform: none;
+}
+.reveal.is-in .tech-list li:nth-child(1) { transition-delay: 40ms; }
+.reveal.is-in .tech-list li:nth-child(2) { transition-delay: 80ms; }
+.reveal.is-in .tech-list li:nth-child(3) { transition-delay: 120ms; }
+.reveal.is-in .tech-list li:nth-child(4) { transition-delay: 160ms; }
+.reveal.is-in .tech-list li:nth-child(5) { transition-delay: 200ms; }
+.reveal.is-in .tech-list li:nth-child(6) { transition-delay: 240ms; }
+.reveal.is-in .tech-list li:nth-child(7) { transition-delay: 280ms; }
+
+@media (max-width: 760px) {
+  .ribbon-track {
+    height: 220svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal .tech-list li {
+    opacity: 1;
+    transform: none;
     transition: none;
   }
 }

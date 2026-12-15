@@ -340,7 +340,7 @@ export function CodingLab() {
               </a>
             </div>
 
-            <div className="lab-kpi-row">
+            <div className="lab-kpi-row lab-kpi-row--cf">
               <div className="lab-kpi">
                 <span className="lab-kpi-val">{cf?.rating ?? '—'}</span>
                 <span className="lab-kpi-lbl">Current rating ({cf?.rank ?? '—'})</span>
@@ -352,6 +352,37 @@ export function CodingLab() {
               <div className="lab-kpi">
                 <span className="lab-kpi-val">{cf?.contestsCount ?? '—'}</span>
                 <span className="lab-kpi-lbl">Rated contests</span>
+              </div>
+              <div className="lab-kpi">
+                <span className="lab-kpi-val">{cf?.currentStreak ?? 0}d</span>
+                <span className="lab-kpi-lbl">Daily streak</span>
+              </div>
+              <div className="lab-kpi">
+                <span className="lab-kpi-val">{cf?.maxStreak ?? 0}d</span>
+                <span className="lab-kpi-lbl">Max streak</span>
+              </div>
+              <div className="lab-kpi">
+                <span className="lab-kpi-val">
+                  {cf?.highestRatedSolved ? cf.highestRatedSolved.rating : '—'}
+                </span>
+                <span className="lab-kpi-lbl">
+                  {cf?.highestRatedSolved ? (
+                    cf.highestRatedSolved.contestId ? (
+                      <a
+                        className="lab-kpi-link"
+                        href={`https://codeforces.com/contest/${cf.highestRatedSolved.contestId}/problem/${cf.highestRatedSolved.index}`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Highest: {cf.highestRatedSolved.name} ↗
+                      </a>
+                    ) : (
+                      `Highest: ${cf.highestRatedSolved.name}`
+                    )
+                  ) : (
+                    'Highest rated solved'
+                  )}
+                </span>
               </div>
             </div>
 
@@ -408,6 +439,31 @@ export function CodingLab() {
                 <strong>{lc?.hardSolved ?? '—'}</strong>
               </div>
             </div>
+
+            {lc?.topSolved && lc.topSolved.length > 0 && (
+              <div className="lab-lc-solved">
+                <p className="lab-mono-label">Notable Solved</p>
+                <ul className="lab-recent-list lab-lc-list">
+                  {lc.topSolved.slice(0, 4).map((q) => (
+                    <li key={q.titleSlug}>
+                      <a
+                        className="lab-recent-name"
+                        href={`https://leetcode.com/problems/${q.titleSlug}/`}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {q.title} ↗
+                      </a>
+                      <span
+                        className={`lab-diff-tag lab-diff-tag--${q.difficulty.toLowerCase()}`}
+                      >
+                        {q.difficulty}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="lab-streak-row">
               <div>

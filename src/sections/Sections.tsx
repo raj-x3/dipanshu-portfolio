@@ -11,6 +11,7 @@ import {
 } from '../data/content';
 import { hasFinePointer, prefersReducedMotion } from '../lib/motion';
 import { WorksWheel, type WheelItem } from '../components/WorksWheel';
+import { ProjectsRibbon } from '../components/ProjectsRibbon';
 
 /* ----------------------------- About ----------------------------- */
 
@@ -161,19 +162,71 @@ function ProjectMedia({
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  const hoverRef = useRef({ rx: 0, ry: 0, scale: 1 });
+
+  // Scroll-driven 3D ribbon-arc entrance -> settles flat into arranged .project-list slot
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+
+    let current = 1;
+    let target = 1;
+    let raf = 0;
+
+    const computeTarget = () => {
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const center = r.top + r.height / 2;
+      const raw = (center - vh * 0.56) / (vh * 0.52);
+      target = Math.max(-1.2, Math.min(1.2, raw));
+    };
+
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      computeTarget();
+      current += (target - current) * 0.09;
+      if (Math.abs(target - current) < 0.0005) current = target;
+
+      const enter = Math.max(0, current);
+      const exit = Math.max(0, -current - 0.35);
+      const dir = index % 2 === 0 ? 1 : -1;
+      const tx = enter * dir * 90;
+      const ty = enter * 42;
+      const tz = -enter * 180 - exit * 60;
+      const ry = -enter * dir * 18 + hoverRef.current.ry;
+      const rx = enter * 6 + hoverRef.current.rx;
+      const sc = (1 - enter * 0.14 - exit * 0.03) * hoverRef.current.scale;
+      const op = Math.max(0.15, Math.min(1, 1 - Math.max(0, enter - 0.45) * 0.9));
+
+      el.style.transform =
+        `perspective(1200px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) ` +
+        `rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      el.style.opacity = op.toFixed(3);
+    };
+
+    computeTarget();
+    current = target;
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.style.transform = '';
+      el.style.opacity = '';
+    };
+  }, [index]);
 
   const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (!hasFinePointer() || prefersReducedMotion()) return;
     const el = ref.current;
-    if (!el || !hasFinePointer() || prefersReducedMotion()) return;
+    if (!el) return;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(1200px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg)`;
+    hoverRef.current = { rx: -y * 3, ry: x * 4, scale: 1.015 };
   };
   const onLeave = () => {
-    if (ref.current) ref.current.style.transform = '';
+    hoverRef.current = { rx: 0, ry: 0, scale: 1 };
   };
 
   return (
@@ -241,13 +294,15 @@ export function Projects() {
       </Reveal>
       <WorksWheel items={wheelItems} label="Selected Works" />
 
+      <ProjectsRibbon projects={projects} />
+
       <div className="projects-group">
         <Reveal>
           <p className="skills-label">Featured Projects</p>
         </Reveal>
         <div className="project-list">
-          {featuredProjects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+          {featuredProjects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} index={i} />
           ))}
         </div>
       </div>
@@ -257,8 +312,8 @@ export function Projects() {
           <p className="skills-label">Other Projects</p>
         </Reveal>
         <div className="project-list">
-          {otherProjects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+          {otherProjects.map((p, i) => (
+            <ProjectCard key={p.slug} project={p} index={featuredProjects.length + i} />
           ))}
         </div>
       </div>

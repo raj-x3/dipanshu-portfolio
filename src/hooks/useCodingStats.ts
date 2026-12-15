@@ -28,6 +28,14 @@ export type CodeforcesData = {
   maxRank?: string;
   contestsCount?: number;
   contests?: CodeforcesContest[];
+  currentStreak?: number;
+  maxStreak?: number;
+  highestRatedSolved?: {
+    name: string;
+    index: string;
+    contestId: number | null;
+    rating: number;
+  } | null;
   uniqueAcceptedSampled?: number;
   totalSubmissionsSampled?: number;
   dailySubmissions?: Record<string, number>;
@@ -49,6 +57,12 @@ export type LeetCodeData = {
   totalActiveDays?: number;
   activeYears?: number[];
   submissionCalendar?: Record<string, number>;
+  topSolved?: {
+    title: string;
+    titleSlug: string;
+    difficulty: string;
+    timestamp: number;
+  }[];
   contest?: {
     attended: number;
     rating: number;
@@ -69,11 +83,42 @@ const STORAGE_KEY = 'dipanshu_coding_stats_v1';
 const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 const CF_HANDLE = 'raj_oops';
 
+function computeCfStreaks(dailySubmissions: Record<string, number>) {
+  const days = Object.entries(dailySubmissions)
+    .filter(([, c]) => c > 0)
+    .map(([ts]) => Math.floor(Number(ts) / 86400))
+    .sort((a, b) => a - b);
+
+  if (days.length === 0) return { currentStreak: 0, maxStreak: 0 };
+
+  let maxStreak = 1;
+  let run = 1;
+  for (let i = 1; i < days.length; i++) {
+    if (days[i] === days[i - 1] + 1) {
+      run += 1;
+      if (run > maxStreak) maxStreak = run;
+    } else if (days[i] !== days[i - 1]) {
+      run = 1;
+    }
+  }
+
+  const daySet = new Set(days);
+  const today = Math.floor(Date.now() / 86400000);
+  let d = daySet.has(today) ? today : daySet.has(today - 1) ? today - 1 : -1;
+  let currentStreak = 0;
+  while (d >= 0 && daySet.has(d)) {
+    currentStreak += 1;
+    d -= 1;
+  }
+
+  return { currentStreak, maxStreak };
+}
+
 async function fetchLiveCodeforces(prevCf: CodeforcesData): Promise<CodeforcesData> {
   const [infoRes, ratingRes, statusRes] = await Promise.all([
     fetch(`https://codeforces.com/api/user.info?handles=${CF_HANDLE}`).then((r) => r.json()),
     fetch(`https://codeforces.com/api/user.rating?handle=${CF_HANDLE}`).then((r) => r.json()),
-    fetch(`https://codeforces.com/api/user.status?handle=${CF_HANDLE}&from=1&count=200`).then((r) => r.json()),
+    fetch(`https://codeforces.com/api/user.status?handle=${CF_HANDLE}&from=1&count=1000`).then((r) => r.json()),
   ]);
 
   if (infoRes.status !== 'OK' || !infoRes.result?.[0]) {
@@ -97,11 +142,23 @@ async function fetchLiveCodeforces(prevCf: CodeforcesData): Promise<CodeforcesDa
   const acceptedSet = new Set<string>();
   const dailySubmissions: Record<string, number> = {};
   const recentAccepted: CodeforcesSubmission[] = [];
+  let highestRatedSolved: CodeforcesData['highestRatedSolved'] = null;
 
   for (const sub of submissions) {
     const dayTs = String(Math.floor(sub.creationTimeSeconds / 86400) * 86400);
     dailySubmissions[dayTs] = (dailySubmissions[dayTs] ?? 0) + 1;
     if (sub.verdict === 'OK' && sub.problem) {
+      if (
+        typeof sub.problem.rating === 'number' &&
+        (!highestRatedSolved || sub.problem.rating > highestRatedSolved.rating)
+      ) {
+        highestRatedSolved = {
+          name: sub.problem.name,
+          index: sub.problem.index,
+          contestId: sub.problem.contestId ?? null,
+          rating: sub.problem.rating,
+        };
+      }
       const key = `${sub.problem.contestId ?? 'g'}-${sub.problem.index}-${sub.problem.name}`;
       if (!acceptedSet.has(key)) {
         acceptedSet.add(key);
@@ -119,6 +176,8 @@ async function fetchLiveCodeforces(prevCf: CodeforcesData): Promise<CodeforcesDa
     }
   }
 
+  const { currentStreak, maxStreak } = computeCfStreaks(dailySubmissions);
+
   return {
     status: 'LIVE',
     handle: user.handle,
@@ -128,6 +187,9 @@ async function fetchLiveCodeforces(prevCf: CodeforcesData): Promise<CodeforcesDa
     maxRank: user.maxRank ?? user.rank ?? prevCf.maxRank,
     contestsCount: contests.length,
     contests,
+    currentStreak,
+    maxStreak,
+    highestRatedSolved: highestRatedSolved ?? prevCf.highestRatedSolved ?? null,
     uniqueAcceptedSampled: acceptedSet.size,
     totalSubmissionsSampled: submissions.length,
     dailySubmissions,
