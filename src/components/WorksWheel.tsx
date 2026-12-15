@@ -1,43 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { prefersReducedMotion } from '../lib/motion';
+import { FiArrowLeft, FiArrowRight } from 'react-icons/fi';
+import { hasFinePointer, prefersReducedMotion } from '../lib/motion';
 
 /*
- * Works drum: a scroll-driven 3D project carousel.
- *
- * One value, `target`, is the whole timeline, measured in units:
- *   0 → 1      the cards spin a full 360° around a ring
- *   1 → 1.5    the ring flattens into a horizontal row
- *   1.5 → ∞    each further step brings the next project forward and sends the active
- *              one back through depth. The row wraps, so the sequence loops forever.
- * A draw loop eases `turn` toward `target` and writes transforms straight to the DOM,
- * so scrolling never causes a React render. React re-renders only when the active
- * project or the scroll gate changes.
- *
- * Scroll gate: while the drum sits near the middle of the viewport and the mouse is over
- * it (on touch screens, while it is centred), wheel, trackpad, touch, drag and arrow keys
- * drive the drum instead of the page. Moving the cursor off the drum hands scrolling back
- * to the page. The Skip button releases the gate until the cursor leaves and returns.
- * Reduced-motion visitors get a plain list instead.
+ * 3D Perspective Project Gallery:
+ * - Horizontally arranged floating project screens along a curved 3D axis
+ *   (translate3d + rotateY + scale + depth-based opacity & zIndex).
+ * - Physically draggable with mouse/touch, inertial coasting, and spring snap-to-center.
+ * - Never hijacks vertical page scrolling (touch-action: pan-y).
+ * - Pointer-based subtle parallax on fine-pointer devices + reversible scroll approach.
  */
 
-const CARD_H = 0.42; // card height as a share of the stage height
-const CARD_MAX_W = 0.34; // ...but never wider than this share of the stage width
-const CARD_RATIO = 1.45; // card width / height
-const ROW_ROT = 16; // degrees of turn per project in the row (gentle, so edges never look sharp)
-const RING_TILT = 0.5; // share of the ring angle a card turns by (keeps side cards from going edge-on)
-const ROW_START = 1.5; // the spin (1) plus the flatten (0.5) come before the loop
-const BLEND = 0.5;
-
-const WHEEL_UNITS = 900; // wheel pixels per unit; a full spin is one unit (larger = calmer)
-const DRAG_UNITS = 620;
-const SETTLE = 260; // ms of stillness before the row snaps to a project
-const OMEGA = 3.2; // spring stiffness: a critically damped spring eases in and out with no overshoot
+const OMEGA = 6.2; // critically damped spring stiffness for responsive yet silky snap
+const DRAG_PX_PER_CARD = 320;
 
 const clampN = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const lerpN = (a: number, b: number, t: number) => a + (b - a) * t;
-const smooth = (t: number) => t * t * (3 - 2 * t);
 
-/** Signed distance from slot i to the front, wrapped so the row loops. */
+/** Signed distance from slot i to current position, wrapped for seamless infinite loop. */
 function wrapD(d: number, n: number): number {
   let x = ((d % n) + n) % n;
   if (x >= n / 2) x -= n;
@@ -48,11 +27,39 @@ export type WheelItem = {
   slug: string;
   title: string;
   kicker: string;
-  href?: string;
+  shortDesc: string;
+  tech: string[];
+  featured: boolean;
+  image?: string;
+  live?: string;
+  github?: string;
 };
 
+function WheelImage({ image, slug, title, kicker }: { image?: string; slug: string; title: string; kicker: string }) {
+  const [broken, setBroken] = useState(false);
+  const src = image ?? `/projects/${slug}.png`;
+  if (broken) {
+    return (
+      <div className="wheel-fallback" aria-label={`${title} preview`}>
+        <span className="wheel-fallback-kicker">{kicker}</span>
+        <span className="wheel-fallback-title">{title}</span>
+        <span className="wheel-fallback-note">Preview pending</span>
+      </div>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={`Preview of ${title}`}
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      onError={() => setBroken(true)}
+    />
+  );
+}
+
 export function WorksWheel({ items, label = "Works '26" }: { items: WheelItem[]; label?: string }) {
-  // Decided once per mount, so the hooks inside the drum are never skipped.
   const [reduced] = useState(() => prefersReducedMotion());
 
   if (reduced) {
@@ -60,15 +67,25 @@ export function WorksWheel({ items, label = "Works '26" }: { items: WheelItem[];
       <ul className="wheel-static" aria-label={label}>
         {items.map((item) => (
           <li key={item.slug} className="wheel-static-item">
-            <img src={`/projects/${item.slug}.png`} alt={item.title} loading="lazy" decoding="async" />
+            <div className="wheel-static-media">
+              <WheelImage image={item.image} slug={item.slug} title={item.title} kicker={item.kicker} />
+            </div>
             <div>
               <p className="project-kicker">{item.kicker}</p>
               <h3>{item.title}</h3>
-              {item.href && (
-                <a className="text-link" href={item.href} target="_blank" rel="noreferrer">
-                  Live demo ↗
-                </a>
-              )}
+              <p className="wheel-static-desc">{item.shortDesc}</p>
+              <div className="wheel-static-links">
+                {item.live && (
+                  <a className="btn btn--primary btn--sm" href={item.live} target="_blank" rel="noreferrer">
+                    Live demo ↗
+                  </a>
+                )}
+                {item.github && (
+                  <a className="text-link" href={item.github} target="_blank" rel="noreferrer">
+                    GitHub ↗
+                  </a>
+                )}
+              </div>
             </div>
           </li>
         ))}
@@ -76,81 +93,37 @@ export function WorksWheel({ items, label = "Works '26" }: { items: WheelItem[];
     );
   }
 
-  return <WheelDrum items={items} label={label} />;
+  return <PerspectiveCarousel items={items} label={label} />;
 }
 
 type Controls = {
-  to: (n: number) => void;
   goto: (i: number) => void;
   stepBy: (dir: number) => void;
-  release: () => void;
 };
 
-function WheelDrum({ items, label }: { items: WheelItem[]; label: string }) {
+function PerspectiveCarousel({ items, label }: { items: WheelItem[]; label: string }) {
   const [active, setActive] = useState(0);
-  const [locked, setLocked] = useState(false);
+  const [dragging, setDragging] = useState(false);
 
-  const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
+  const drumRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const controls = useRef<Controls | null>(null);
-  const dragDistance = useRef(0);
-  const inView = useRef(false);
-  const hovered = useRef(false);
-  const released = useRef(false);
-  const coarse = useRef(false);
 
   const count = items.length;
 
-  // Recompute the gate; setState only fires when the value actually changes.
-  const refreshLock = () =>
-    setLocked(inView.current && !released.current && (coarse.current || hovered.current));
-
-  // The drum is "centred" when its middle sits within 12% of the viewport's middle.
-  useEffect(() => {
-    coarse.current = window.matchMedia('(pointer: coarse)').matches;
-    const el = rootRef.current;
-    if (!el) return;
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      const r = el.getBoundingClientRect();
-      const mid = r.top + r.height / 2;
-      const centred = Math.abs(mid - window.innerHeight / 2) < window.innerHeight * 0.12;
-      if (centred === inView.current) return;
-      inView.current = centred;
-      refreshLock();
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(check);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    check();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-    // refreshLock only touches refs and a stable state setter.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
   useEffect(() => {
     const stage = stageRef.current;
-    const labelEl = labelRef.current;
-    const titleEl = titleRef.current;
+    const drum = drumRef.current;
     const cards = cardRefs.current
       .slice(0, count)
       .filter((c): c is HTMLDivElement => c !== null);
-    if (!stage || !labelEl || !titleEl || cards.length !== count) return;
+    if (!stage || !drum || cards.length !== count) return;
 
-    let metrics = computeMetrics(stage.clientWidth || 800, stage.clientHeight || 500, count);
+    let metrics = computeMetrics(stage.clientWidth || 1000, stage.clientHeight || 540);
 
     const applyMetrics = () => {
-      metrics = computeMetrics(stage.clientWidth || 800, stage.clientHeight || 500, count);
+      metrics = computeMetrics(stage.clientWidth || 1000, stage.clientHeight || 540);
       stage.style.perspective = `${metrics.perspective}px`;
       cards.forEach((card) => {
         card.style.width = `${metrics.cardW}px`;
@@ -158,165 +131,143 @@ function WheelDrum({ items, label }: { items: WheelItem[]; label: string }) {
         card.style.marginLeft = `${-metrics.cardW / 2}px`;
         card.style.marginTop = `${-metrics.cardH / 2}px`;
       });
-      labelEl.style.fontSize = `${metrics.title}px`;
-      titleEl.style.fontSize = `${metrics.title * 0.9}px`;
     };
     applyMetrics();
 
     const ro = new ResizeObserver(applyMetrics);
     ro.observe(stage);
 
-    let turn = 0;
+    let pos = 0;
     let target = 0;
     let vel = 0;
     let lastTime = performance.now();
     let activeIdx = 0;
 
-    const to = (next: number) => {
-      target = Math.max(0, next);
-    };
+    // Pointer drag + parallax state
+    let isPointerDown = false;
+    let pointerId = -1;
+    let startX = 0;
+    let lastX = 0;
+    let startPos = 0;
+    let dragDist = 0;
+    let dragVel = 0;
+    let lastMoveTime = 0;
+    let parallaxX = 0;
+    let parallaxY = 0;
+    let targetParallaxX = 0;
+    let targetParallaxY = 0;
+    let scrollEntrance = 0;
 
-    // Jump to project i by the shortest way round the loop.
+    const updateScrollApproach = () => {
+      const r = stage.getBoundingClientRect();
+      const enterProgress = clampN((window.innerHeight - r.top) / (window.innerHeight * 0.72), 0, 1);
+      const eased = 1 - Math.pow(1 - enterProgress, 3);
+      scrollEntrance = 1 - eased;
+    };
+    window.addEventListener('scroll', updateScrollApproach, { passive: true });
+    updateScrollApproach();
+
     const goto = (i: number) => {
-      const s = Math.max(0, target - ROW_START);
-      to(ROW_START + s + wrapD(i - s, count));
+      const nearest = Math.round(target);
+      target = nearest + wrapD(i - nearest, count);
     };
 
-    // One project forward or back, from the spin, the flatten, or the row.
     const stepBy = (dir: number) => {
-      if (target < ROW_START - 0.001) {
-        if (dir > 0) to(target < 1 ? 1 : ROW_START);
-        else to(target > 1 ? 1 : 0);
-        return;
-      }
-      const s = Math.round(target - ROW_START);
-      if (dir < 0 && s <= 0) {
-        to(1);
-        return;
-      }
-      to(ROW_START + s + dir);
+      target = Math.round(target) + dir;
     };
 
-    const release = () => {
-      released.current = true;
-      refreshLock();
-    };
-    controls.current = { to, goto, stepBy, release };
+    controls.current = { goto, stepBy };
 
-    const isGated = () => inView.current && !released.current && (coarse.current || hovered.current);
+    const isInteractiveTarget = (el: EventTarget | null) =>
+      el instanceof Element && Boolean(el.closest('a, button'));
 
-    // After scrolling pauses, the row snaps to the nearest project.
-    let settleTimer = 0;
-    const settle = () => {
-      if (target > 1 && target < ROW_START) {
-        to(target < 1.25 ? 1 : ROW_START);
-      } else if (target >= ROW_START) {
-        to(ROW_START + Math.round(target - ROW_START));
-      }
-    };
-    const kick = () => {
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(settle, SETTLE);
-    };
-
-    // While gated, page scrolling is captured here (capture phase, before the smooth-scroll
-    // layer) and turned into drum motion. Scrolling up at the very start releases the page.
-    const onWheel = (e: WheelEvent) => {
-      if (!isGated()) return;
-      if (e.deltaY < 0 && target <= 0.0005) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      to(target + e.deltaY / WHEEL_UNITS);
-      kick();
-    };
-
-    let touchY = 0;
-    const onTouchStart = (e: TouchEvent) => {
-      touchY = e.touches[0]?.clientY ?? 0;
-    };
-    const onTouchMove = (e: TouchEvent) => {
-      if (!isGated()) return;
-      const y = e.touches[0]?.clientY ?? touchY;
-      const dy = touchY - y;
-      touchY = y;
-      if (dy < 0 && target <= 0.0005) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      to(target + dy / DRAG_UNITS);
-      kick();
-    };
-
-    const onWindowKey = (e: KeyboardEvent) => {
-      if (!isGated()) return;
-      const down = e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ';
-      const up = e.key === 'ArrowUp' || e.key === 'PageUp';
-      if (!down && !up) return;
-      if (up && target <= 0.0005) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      stepBy(down ? 1 : -1);
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
-    window.addEventListener('keydown', onWindowKey, { capture: true });
-
-    // Drag on the stage (mouse / pen)
-    let dragging = false;
-    let dragY = 0;
     const onPointerDown = (e: PointerEvent) => {
-      dragging = true;
-      dragY = e.clientY;
-      dragDistance.current = 0;
+      if (e.button !== 0 || isInteractiveTarget(e.target)) return;
+      isPointerDown = true;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      lastX = e.clientX;
+      startPos = pos;
+      dragDist = 0;
+      dragVel = 0;
+      lastMoveTime = performance.now();
+      setDragging(true);
       try {
-        stage.setPointerCapture(e.pointerId);
+        stage.setPointerCapture(pointerId);
       } catch {
-        /* pointer capture is best-effort */
+        // Ignore if pointer capture is unavailable
       }
     };
-    const onPointerMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const diff = dragY - e.clientY;
-      dragDistance.current += Math.abs(diff);
-      to(target + diff / DRAG_UNITS);
-      dragY = e.clientY;
-    };
-    const onPointerUp = (e: PointerEvent) => {
-      if (!dragging) return;
-      dragging = false;
-      try {
-        stage.releasePointerCapture(e.pointerId);
-      } catch {
-        /* ignore */
-      }
-      kick();
-    };
-    stage.addEventListener('pointerdown', onPointerDown);
-    stage.addEventListener('pointermove', onPointerMove);
-    stage.addEventListener('pointerup', onPointerUp);
-    stage.addEventListener('pointercancel', onPointerUp);
 
-    // Arrow keys when the stage itself has focus
+    const onPointerMove = (e: PointerEvent) => {
+      const now = performance.now();
+      if (isPointerDown && e.pointerId === pointerId) {
+        const dx = e.clientX - startX;
+        const stepDx = e.clientX - lastX;
+        const dtMs = Math.max(8, now - lastMoveTime);
+        dragDist = Math.max(dragDist, Math.abs(dx));
+        dragVel = (-stepDx / DRAG_PX_PER_CARD) / (dtMs / 1000);
+        lastX = e.clientX;
+        lastMoveTime = now;
+
+        const nextPos = startPos - dx / DRAG_PX_PER_CARD;
+        pos = nextPos;
+        target = nextPos;
+        vel = 0;
+        return;
+      }
+
+      if (e.pointerType === 'mouse' && hasFinePointer()) {
+        const r = stage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+        const ny = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+        targetParallaxY = clampN(nx * 4.2, -2.5, 2.5);
+        targetParallaxX = clampN(-ny * 3.2, -2, 2);
+      }
+    };
+
+    const finishDrag = (e: PointerEvent) => {
+      if (!isPointerDown || e.pointerId !== pointerId) return;
+      isPointerDown = false;
+      setDragging(false);
+      try {
+        if (stage.hasPointerCapture(pointerId)) stage.releasePointerCapture(pointerId);
+      } catch {
+        // Ignore
+      }
+
+      const inertia = clampN(dragVel * 0.24, -1.6, 1.6);
+      target = Math.round(pos + inertia);
+      vel = clampN(dragVel * 0.6, -4, 4);
+    };
+
+    const onPointerLeave = () => {
+      targetParallaxX = 0;
+      targetParallaxY = 0;
+    };
+
     const onStageKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      if (e.key === 'ArrowRight') {
         e.preventDefault();
         stepBy(1);
-      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         stepBy(-1);
       }
     };
+
+    stage.addEventListener('pointerdown', onPointerDown);
+    stage.addEventListener('pointermove', onPointerMove);
+    stage.addEventListener('pointerup', finishDrag);
+    stage.addEventListener('pointercancel', finishDrag);
+    stage.addEventListener('pointerleave', onPointerLeave);
     stage.addEventListener('keydown', onStageKey);
 
-    // Card clicks: the front card opens its link, any other card moves to the front.
     const cardClicks = cards.map((card, i) => {
-      const handler = () => {
-        if (dragDistance.current > 6) return;
-        if (activeIdx === i) {
-          const href = items[i]?.href;
-          if (href) window.open(href, '_blank', 'noopener,noreferrer');
-        } else {
+      const handler = (e: MouseEvent) => {
+        if (dragDist > 8 || isInteractiveTarget(e.target)) return;
+        const near = ((Math.round(target) % count) + count) % count;
+        if (i !== near) {
           goto(i);
         }
       };
@@ -324,64 +275,52 @@ function WheelDrum({ items, label }: { items: WheelItem[]; label: string }) {
       return { card, handler };
     });
 
-    // One rAF loop writing transforms directly.
     let frame = 0;
-    const draw = () => {
+    const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
-
-      // Exponential follow: the same feel at 60, 120 or 144 Hz.
-      const now = performance.now();
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-      // Critically damped spring: starts gently, glides, settles without overshoot.
-      const gap = target - turn;
-      vel += (OMEGA * OMEGA * gap - 2 * OMEGA * vel) * dt;
-      turn += vel * dt;
-      if (Math.abs(gap) < 0.0005 && Math.abs(vel) < 0.001) {
-        turn = target;
-        vel = 0;
+
+      if (!isPointerDown) {
+        const diff = pos - target;
+        const exp = Math.exp(-OMEGA * dt);
+        const nextPos = target + (diff + (vel + OMEGA * diff) * dt) * exp;
+        vel = (vel - OMEGA * (vel + OMEGA * diff) * dt) * exp;
+        pos = nextPos;
       }
 
-      const T = turn;
-      const theta = clampN(T, 0, 1) * Math.PI * 2; // the ring turns once
-      const blend = smooth(clampN((T - 1) / BLEND, 0, 1)); // ring → row
-      const s = Math.max(0, T - ROW_START); // position along the loop
-      const { ringR, spacing, depthStep } = metrics;
+      parallaxX += (targetParallaxX - parallaxX) * Math.min(1, dt * 8);
+      parallaxY += (targetParallaxY - parallaxY) * Math.min(1, dt * 8);
+      const approachZ = -scrollEntrance * 220;
+      const approachRotY = scrollEntrance * 10;
+      drum.style.transform = `translate3d(0, 0, ${approachZ.toFixed(1)}px) rotateX(${parallaxX.toFixed(2)}deg) rotateY(${(parallaxY + approachRotY).toFixed(2)}deg)`;
 
       for (let i = 0; i < count; i++) {
-        const card = cards[i];
+        const d = wrapD(i - pos, count);
+        const absD = Math.abs(d);
+        const visible = absD < 2.85;
 
-        // Ring pose: cards sit around a circle and face outward.
-        const phi = (i / count) * Math.PI * 2 + theta;
-        const cos = Math.cos(phi);
-        const rx = ringR * Math.sin(phi);
-        const rz = ringR * (cos - 1);
-        const wrapped = Math.atan2(Math.sin(phi), Math.cos(phi)); // -π..π, no jump at the seam
-        const rry = ((wrapped * 180) / Math.PI) * RING_TILT;
-        const rop = 0.4 + 0.6 * ((cos + 1) / 2);
+        if (!visible) {
+          cards[i].style.opacity = '0';
+          cards[i].style.pointerEvents = 'none';
+          continue;
+        }
 
-        // Row pose: projects line up, the active one front and centre, others recede in depth.
-        const d = wrapD(i - s, count);
-        const ad = Math.abs(d);
-        const cull = clampN((count / 2 - ad) / 0.5, 0, 1); // hides the card that wraps round
-        const fade = Math.max(0, 1 - 0.3 * ad) * cull;
+        const x = d * metrics.spacing;
+        const z = metrics.centerZ - Math.pow(absD, 1.08) * metrics.depthStep;
+        const rotY = clampN(-d * metrics.sideAngle, -34, 34);
+        const scale = Math.max(0.66, 1 - absD * 0.14);
+        const opacity = clampN(1 - Math.max(0, absD - 0.5) * 0.28, 0.22, 1);
 
-        const x = lerpN(rx, d * spacing, blend);
-        const z = lerpN(rz, -ad * depthStep, blend);
-        const ry = lerpN(rry, -d * ROW_ROT, blend);
-        const sc = lerpN(1, 1 - 0.16 * ad, blend);
-        const op = lerpN(rop, fade, blend);
-
-        card.style.transform = `translate3d(${x.toFixed(2)}px, 0, ${z.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-        card.style.opacity = op.toFixed(3);
-        card.style.pointerEvents = op < 0.05 ? 'none' : 'auto';
-        card.style.zIndex = String(Math.round(1000 + z));
+        cards[i].style.transform =
+          `translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) ` +
+          `rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        cards[i].style.opacity = opacity.toFixed(3);
+        cards[i].style.zIndex = String(Math.round(100 - absD * 15));
+        cards[i].style.pointerEvents = absD < 1.8 ? 'auto' : 'none';
       }
 
-      labelEl.style.opacity = String(1 - blend);
-      titleEl.style.opacity = String(blend);
-
-      const near = ((Math.round(s) % count) + count) % count;
+      const near = ((Math.round(pos) % count) + count) % count;
       if (near !== activeIdx) {
         activeIdx = near;
         setActive(near);
@@ -392,135 +331,172 @@ function WheelDrum({ items, label }: { items: WheelItem[]; label: string }) {
     return () => {
       cancelAnimationFrame(frame);
       ro.disconnect();
-      window.clearTimeout(settleTimer);
-      window.removeEventListener('wheel', onWheel, { capture: true });
-      window.removeEventListener('touchstart', onTouchStart, { capture: true });
-      window.removeEventListener('touchmove', onTouchMove, { capture: true });
-      window.removeEventListener('keydown', onWindowKey, { capture: true });
+      window.removeEventListener('scroll', updateScrollApproach);
       stage.removeEventListener('pointerdown', onPointerDown);
       stage.removeEventListener('pointermove', onPointerMove);
-      stage.removeEventListener('pointerup', onPointerUp);
-      stage.removeEventListener('pointercancel', onPointerUp);
+      stage.removeEventListener('pointerup', finishDrag);
+      stage.removeEventListener('pointercancel', finishDrag);
+      stage.removeEventListener('pointerleave', onPointerLeave);
       stage.removeEventListener('keydown', onStageKey);
       cardClicks.forEach(({ card, handler }) => card.removeEventListener('click', handler));
       controls.current = null;
     };
-    // refreshLock only touches refs and a stable state setter, so it is safe to omit.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [count, items]);
+  }, [count]);
 
   const pad = (n: number) => String(n).padStart(2, '0');
   const current = items[active] ?? items[0];
 
   return (
-    <div
-      className={`wheel${locked ? ' is-locked' : ''}`}
-      ref={rootRef}
-      onPointerEnter={(e) => {
-        if (e.pointerType !== 'mouse') return;
-        hovered.current = true;
-        released.current = false;
-        refreshLock();
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType !== 'mouse') return;
-        hovered.current = false;
-        released.current = false;
-        refreshLock();
-      }}
-    >
+    <div className="wheel-shell">
       <div
-        className="wheel-stage"
+        className={`wheel${dragging ? ' is-dragging' : ''}`}
         ref={stageRef}
         tabIndex={0}
-        role="listbox"
+        role="region"
+        aria-roledescription="carousel"
         aria-label={label}
-        aria-activedescendant={`wheel-${active}`}
       >
-        <div className="wheel-drum">
-          {items.map((item, i) => (
-            <div
-              key={item.slug}
-              id={`wheel-${i}`}
-              role="option"
-              aria-selected={i === active}
-              className="wheel-card"
-              ref={(el) => {
-                cardRefs.current[i] = el;
-              }}
-            >
-              <div className="wheel-face">
-                <img src={`/projects/${item.slug}.png`} alt={item.title} draggable={false} />
-                <div className="wheel-shade" />
-                <div className="wheel-info">
-                  <span>{item.title}</span>
-                  <span className="wheel-action">{item.href ? 'Live ↗' : 'Details'}</span>
-                </div>
+        <div className="wheel-drum" ref={drumRef}>
+          {items.map((item, i) => {
+            const isActive = i === active;
+            return (
+              <div
+                key={item.slug}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}: ${item.title}`}
+                aria-current={isActive ? 'true' : undefined}
+                className={`wheel-card${isActive ? ' is-active' : ''}`}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+              >
+                <article className="wheel-face">
+                  <div className="wheel-media">
+                    {item.live && isActive ? (
+                      <a
+                        href={item.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="wheel-media-link"
+                        aria-label={`Open ${item.title} live website`}
+                        onClick={(e) => {
+                          if (dragging) e.preventDefault();
+                        }}
+                      >
+                        <WheelImage image={item.image} slug={item.slug} title={item.title} kicker={item.kicker} />
+                      </a>
+                    ) : (
+                      <WheelImage image={item.image} slug={item.slug} title={item.title} kicker={item.kicker} />
+                    )}
+                    {item.featured && <span className="wheel-badge">Featured</span>}
+                  </div>
+                  <div className="wheel-body">
+                    <p className="wheel-kicker">{item.kicker}</p>
+                    <h3 className="wheel-card-title">{item.title}</h3>
+                    <p className="wheel-card-desc">{item.shortDesc}</p>
+                    <ul className="wheel-tech" aria-label={`${item.title} stack`}>
+                      {item.tech.slice(0, 4).map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                      {item.tech.length > 4 && <li>+{item.tech.length - 4}</li>}
+                    </ul>
+                    <div className="wheel-links">
+                      {item.live && (
+                        <a
+                          className="btn btn--primary btn--sm"
+                          href={item.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor
+                        >
+                          Live demo ↗
+                        </a>
+                      )}
+                      {item.github && (
+                        <a
+                          className="text-link"
+                          href={item.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor
+                        >
+                          GitHub ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
               </div>
-            </div>
-          ))}
-        </div>
-        <div className="wheel-floor" aria-hidden="true" />
-        <div className="wheel-label" ref={labelRef}>
-          {label}
-        </div>
-        <div className="wheel-title" ref={titleRef} aria-hidden="true">
-          <span key={active} className="wheel-title-text">
-            {current?.title}
-          </span>
+            );
+          })}
         </div>
       </div>
 
-      <ol className="wheel-index">
-        {items.map((item, i) => (
-          <li key={item.slug}>
+      <div className="wheel-controls" aria-label="Project navigation">
+        <div className="wheel-counter-group">
+          <span className="wheel-counter" aria-live="polite">
+            <strong>{pad(active + 1)}</strong> / {pad(count)}
+          </span>
+          <span className="wheel-active-name">{current?.title}</span>
+        </div>
+
+        <div className="wheel-progress" role="tablist" aria-label="Select project">
+          {items.map((item, i) => (
             <button
+              key={item.slug}
               type="button"
-              aria-current={i === active ? 'true' : undefined}
+              role="tab"
+              aria-selected={i === active}
+              aria-label={`Show ${item.title}`}
+              className={`wheel-dot${i === active ? ' is-active' : ''}`}
               onClick={() => controls.current?.goto(i)}
-            >
-              {item.title}
-            </button>
-          </li>
-        ))}
-      </ol>
+            />
+          ))}
+        </div>
 
-      <p className="wheel-counter" aria-hidden="true">
-        <span key={active} className="wheel-count-num">
-          {pad(active + 1)}
-        </span>{' '}
-        / {pad(count)}
-      </p>
-
-      <p className="wheel-hint">
-        {locked ? (
-          <>
-            Scroll to cycle · move your cursor off to continue
-            <button type="button" className="wheel-skip" onClick={() => controls.current?.release()}>
-              Skip ↓
-            </button>
-          </>
-        ) : (
-          'Hover and scroll to cycle the projects'
-        )}
-      </p>
+        <div className="wheel-nav-btns">
+          <span className="wheel-drag-hint">Drag, swipe, or ← →</span>
+          <button
+            type="button"
+            className="wheel-nav-btn"
+            aria-label="Previous project"
+            onClick={() => controls.current?.stepBy(-1)}
+          >
+            <FiArrowLeft aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="wheel-nav-btn"
+            aria-label="Next project"
+            onClick={() => controls.current?.stepBy(1)}
+          >
+            <FiArrowRight aria-hidden="true" />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
 
-function computeMetrics(w: number, h: number, count: number) {
-  const narrow = w < 700;
-  const cardW = Math.min(h * CARD_H * CARD_RATIO, w * (narrow ? 0.58 : CARD_MAX_W));
-  const cardH = cardW / CARD_RATIO;
+function computeMetrics(w: number, h: number) {
+  const mobile = w < 640;
+  const tablet = w < 960;
+  const cardW = mobile
+    ? Math.min(w * 0.82, 340)
+    : tablet
+      ? Math.min(w * 0.62, 420)
+      : Math.min(w * 0.42, 480);
+  const cardH = mobile
+    ? Math.min(h * 0.9, 460)
+    : Math.min(h * 0.88, 500);
   return {
     cardW,
     cardH,
-    // The ring is wide enough that neighbouring cards do not collide while spinning.
-    ringR: cardW * Math.max(1, count * 0.36),
-    // In the row, neighbours sit just clear of the front card.
-    spacing: cardW * (narrow ? 1.0 : 1.08),
-    depthStep: cardW * 0.55,
-    perspective: cardW * 3.4,
-    title: Math.max(22, cardH * 0.115),
+    spacing: cardW * (mobile ? 0.92 : tablet ? 0.88 : 0.84),
+    centerZ: mobile ? 40 : 80,
+    depthStep: mobile ? 95 : 155,
+    sideAngle: mobile ? 16 : 22,
+    perspective: mobile ? 950 : 1450,
   };
 }

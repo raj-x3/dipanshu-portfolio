@@ -16,7 +16,7 @@ function HeroCopy({ ready }: { ready: boolean }) {
   return (
     <div className="hero-inner hero-grid">
       <div className="hero-text">
-        <p className="eyebrow">Aspiring Software Developer · Computer Science &amp; AI</p>
+        <p className="eyebrow">Software Developer · AI &amp; Full-Stack Builder · Competitive Programmer</p>
         <h1 className="hero-name" id="hero-title">
           <SplitText text={profile.name} />
         </h1>

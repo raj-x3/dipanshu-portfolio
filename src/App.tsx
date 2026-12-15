@@ -5,6 +5,10 @@ import Lenis from 'lenis';
 import { HeroStage, type ExperienceMode } from './components/HeroStage';
 import { CustomCursor, Loader, Nav, ScrollProgress } from './components/chrome';
 import { About, Skills, Projects, Journey, Education } from './sections/Sections';
+import { CodingLab } from './sections/CodingLab';
+import { Achievements } from './sections/Achievements';
+import { Hackathons } from './sections/Hackathons';
+import { Certificates } from './sections/Certificates';
 import { Contact } from './sections/Contact';
 import { hasWebGL, prefersReducedMotion } from './lib/motion';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -72,8 +76,12 @@ export default function App() {
       <main>
         <HeroStage mode={mode} />
         <About />
-        <Skills />
         <Projects />
+        <CodingLab />
+        <Achievements />
+        <Hackathons />
+        <Certificates />
+        <Skills />
         <Journey />
         <Education />
         <Contact />

@@ -115,9 +115,12 @@ export function CustomCursor() {
 const NAV = [
   { id: 'top', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'journey', label: 'Journey' },
+  { id: 'coding-lab', label: 'Coding Lab' },
+  { id: 'achievements', label: 'Achievements' },
+  { id: 'hackathons', label: 'Hackathons' },
+  { id: 'certificates', label: 'Certificates' },
+  { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];

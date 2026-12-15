@@ -1,16 +1,12 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { SiCss, SiGit, SiGithub, SiHtml5, SiPython } from 'react-icons/si';
-import { FaLinkedinIn } from 'react-icons/fa';
 import { Reveal, SplitText, Magnetic } from '../components/primitives';
 import {
   profile,
-  currentSkills,
-  learningSkills,
+  skillGroups,
   projects,
   journey,
   education,
   educationList,
-  type SkillIcon,
   type Project,
 } from '../data/content';
 import { hasFinePointer, prefersReducedMotion } from '../lib/motion';
@@ -76,46 +72,11 @@ export function About() {
 
 /* ----------------------------- Skills ----------------------------- */
 
-const ICONS: Record<SkillIcon, typeof SiPython> = {
-  python: SiPython,
-  html: SiHtml5,
-  css: SiCss,
-  git: SiGit,
-  github: SiGithub,
-};
-
-function SkillCard({ name, icon, note }: { name: string; icon: SkillIcon; note: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const Icon = ICONS[icon];
-
-  // 3D tilt on fine pointers. Writes transform directly; no state, no re-render.
-  const onMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el || !hasFinePointer() || prefersReducedMotion()) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
-  };
-  const onLeave = () => {
-    if (ref.current) ref.current.style.transform = '';
-  };
-
-  return (
-    <div className="skill-card" ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <Icon className="skill-icon" aria-hidden="true" />
-      <h3>{name}</h3>
-      <p>{note}</p>
-      <span className="sr-only">Currently used</span>
-    </div>
-  );
-}
-
 export function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
       <Reveal>
-        <p className="kicker">02 — Skills</p>
+        <p className="kicker">07 — Skills</p>
       </Reveal>
       <Reveal delay={60}>
         <h2 id="skills-title" className="display-2">
@@ -123,45 +84,44 @@ export function Skills() {
         </h2>
       </Reveal>
 
-      <div className="skills-group">
-        <Reveal>
-          <p className="skills-label">Currently using</p>
-        </Reveal>
-        <div className="skill-grid">
-          {currentSkills.map((s, i) => (
-            <Reveal key={s.name} delay={i * 70}>
-              <SkillCard name={s.name} icon={s.icon} note={s.note} />
-            </Reveal>
-          ))}
-        </div>
-      </div>
-
-      {learningSkills.length > 0 && (
-        <div className="skills-group">
-          <Reveal>
-            <p className="skills-label">Currently learning</p>
+      <div className="skill-bento">
+        {skillGroups.map((group, i) => (
+          <Reveal key={group.category} delay={i * 60}>
+            <article className="skill-card skill-card--group">
+              <div className="skill-group-head">
+                <span className="lab-mono-label">{group.code}</span>
+                <h3>{group.category}</h3>
+              </div>
+              <ul className="tech-list skill-tags" aria-label={`${group.category} skills`}>
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p>{group.note}</p>
+            </article>
           </Reveal>
-          <div className="skill-grid">
-            {learningSkills.map((s, i) => (
-              <Reveal key={s.name} delay={i * 70}>
-                <div className="skill-card">
-                  <h3>{s.name}</h3>
-                  <p>{s.note}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      )}
+        ))}
+      </div>
     </section>
   );
 }
 
 /* ----------------------------- Projects ----------------------------- */
 
-function ProjectMedia({ slug, title }: { slug: string; title: string }) {
+function ProjectMedia({
+  image,
+  slug,
+  title,
+  hasLive,
+}: {
+  image?: string;
+  slug: string;
+  title: string;
+  hasLive: boolean;
+}) {
   const [broken, setBroken] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const src = image ?? `/projects/${slug}.png`;
 
   // Reveal the preview once, when it first enters view.
   useEffect(() => {
@@ -184,7 +144,7 @@ function ProjectMedia({ slug, title }: { slug: string; title: string }) {
     <div className="project-media" ref={ref}>
       {!broken && (
         <img
-          src={`/projects/${slug}.png`}
+          src={src}
           alt={`Preview of ${title}`}
           loading="lazy"
           decoding="async"
@@ -193,7 +153,7 @@ function ProjectMedia({ slug, title }: { slug: string; title: string }) {
       )}
       {broken && (
         <div className="project-media-fallback" aria-label={`${title} preview`}>
-          <small>Live project</small>
+          <small>{hasLive ? 'Live project' : 'GitHub project'}</small>
           <span>{title}</span>
         </div>
       )}
@@ -218,13 +178,20 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="project-card" ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
-      <ProjectMedia slug={project.slug} title={project.title} />
+      <ProjectMedia image={project.image} slug={project.slug} title={project.title} hasLive={Boolean(project.live)} />
       <div className="project-body">
         <p className="project-kicker">{project.kicker}</p>
         <h3>{project.title}</h3>
         {project.paragraphs.map((p) => (
           <p key={p}>{p}</p>
         ))}
+        {project.tech.length > 0 && (
+          <ul className="tech-list" aria-label={`${project.title} technologies`}>
+            {project.tech.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        )}
         {(project.live || project.github) && (
           <div className="project-links">
             {project.live && (
@@ -246,29 +213,54 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
+const featuredProjects = projects.filter((p) => p.featured);
+const otherProjects = projects.filter((p) => !p.featured);
+
 const wheelItems: WheelItem[] = projects.map((p) => ({
   slug: p.slug,
   title: p.title,
   kicker: p.kicker,
-  href: p.live ?? p.github,
+  shortDesc: p.shortDesc,
+  tech: p.tech,
+  featured: p.featured,
+  image: p.image,
+  live: p.live,
+  github: p.github,
 }));
 
 export function Projects() {
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <Reveal>
-        <p className="kicker">03 — Projects</p>
+        <p className="kicker">02 — Projects</p>
       </Reveal>
       <Reveal delay={60}>
         <h2 id="projects-title" className="display-2">
           <SplitText text="Things I've built." />
         </h2>
       </Reveal>
-      <WorksWheel items={wheelItems} label="Works '26" />
-      <div className="project-list">
-        {projects.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
-        ))}
+      <WorksWheel items={wheelItems} label="Selected Works" />
+
+      <div className="projects-group">
+        <Reveal>
+          <p className="skills-label">Featured Projects</p>
+        </Reveal>
+        <div className="project-list">
+          {featuredProjects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
+      </div>
+
+      <div className="projects-group">
+        <Reveal>
+          <p className="skills-label">Other Projects</p>
+        </Reveal>
+        <div className="project-list">
+          {otherProjects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -280,7 +272,7 @@ export function Journey() {
   return (
     <section id="journey" className="section" aria-labelledby="journey-title">
       <Reveal>
-        <p className="kicker">04 — Journey</p>
+        <p className="kicker">07 — Journey</p>
       </Reveal>
       <Reveal delay={60}>
         <h2 id="journey-title" className="display-2">
@@ -319,7 +311,7 @@ export function Education() {
   return (
     <section id="education" className="section" aria-labelledby="education-title">
       <Reveal>
-        <p className="kicker">05 — Education</p>
+        <p className="kicker">08 — Education</p>
       </Reveal>
       <div className="edu-list">
         {educationList.map((item, i) => (

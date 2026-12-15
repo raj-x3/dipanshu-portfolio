@@ -25,7 +25,7 @@ export function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <Reveal>
-        <p className="kicker">06 — Contact</p>
+        <p className="kicker">09 — Contact</p>
       </Reveal>
       <Reveal delay={60}>
         <h2 id="contact-title" className="display-2">

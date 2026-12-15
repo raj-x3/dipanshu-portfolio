@@ -154,8 +154,8 @@ function createGlowTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, 'rgba(139,140,255,0.32)');
-    g.addColorStop(1, 'rgba(139,140,255,0)');
+    g.addColorStop(0, 'rgba(23,23,23,0.16)');
+    g.addColorStop(1, 'rgba(23,23,23,0)');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 256, 256);
   }
@@ -328,20 +328,20 @@ function Experience({ particleCount }: { particleCount: number }) {
 
   return (
     <>
-      <color attach="background" args={['#0b0b0e']} />
-      <ambientLight intensity={0.12} />
-      <hemisphereLight args={['#dfe3ff', '#06060a', 0.25]} />
+      <color attach="background" args={['#F7F7F4']} />
+      <ambientLight intensity={0.35} />
+      <hemisphereLight args={['#ffffff', '#d8d7d0', 0.55]} />
       <spotLight
         position={[2.5, 6, 3.5]}
         angle={0.42}
         penumbra={0.9}
-        intensity={60}
+        intensity={55}
         decay={2}
-        color="#f4efe6"
+        color="#fffdf8"
       />
-      <directionalLight position={[-5, 3, -4]} intensity={0.8} color="#8b8cff" />
+      <directionalLight position={[-5, 3, -4]} intensity={0.7} color="#6366f1" />
 
-      {/* Soft pool of light beneath the laptop */}
+      {/* Soft contact shadow beneath the laptop */}
       <mesh position={[0, -0.078, 0]} rotation={[-Math.PI / 2, 0, 0]} material={glowMat}>
         <planeGeometry args={[7, 7]} />
       </mesh>
@@ -368,7 +368,7 @@ function Experience({ particleCount }: { particleCount: number }) {
       </group>
 
       <points ref={pointsRef} geometry={particleGeo}>
-        <pointsMaterial color="#d8d8e4" size={0.018} transparent opacity={0.45} depthWrite={false} sizeAttenuation />
+        <pointsMaterial color="#171717" size={0.016} transparent opacity={0.14} depthWrite={false} sizeAttenuation />
       </points>
     </>
   );
