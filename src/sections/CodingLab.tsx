@@ -340,6 +340,18 @@ export function CodingLab() {
               </a>
             </div>
 
+            <div className="cf-rank-spotlight" aria-label={`Codeforces rank: ${cf?.rank ?? 'pupil'}`}>
+              <span className="cf-rank-badge">
+                <span className="cf-rank-dot" aria-hidden="true" />
+                <span className="cf-rank-title">
+                  {(cf?.rank ?? 'pupil').replace(/\b\w/g, (c) => c.toUpperCase())}
+                </span>
+              </span>
+              <span className="cf-rank-meta">
+                Current Codeforces Rank · {cf?.rating ?? 1267} Rating · {cf?.uniqueAcceptedSampled ?? 0} Solved
+              </span>
+            </div>
+
             <div className="lab-kpi-row lab-kpi-row--cf">
               <div className="lab-kpi">
                 <span className="lab-kpi-val">{cf?.rating ?? '—'}</span>
@@ -360,6 +372,10 @@ export function CodingLab() {
               <div className="lab-kpi">
                 <span className="lab-kpi-val">{cf?.maxStreak ?? 0}d</span>
                 <span className="lab-kpi-lbl">Max streak</span>
+              </div>
+              <div className="lab-kpi">
+                <span className="lab-kpi-val">{cf?.uniqueAcceptedSampled ?? 0}</span>
+                <span className="lab-kpi-lbl">Questions solved</span>
               </div>
               <div className="lab-kpi">
                 <span className="lab-kpi-val">

@@ -6,7 +6,7 @@ import { laptopState } from '../three/progress';
 import { profile } from '../data/content';
 import { scrollToId, smoothstep } from '../lib/motion';
 import { Magnetic, SplitText } from './primitives';
-import { Mascot } from './Mascot';
+import { InteractivePortrait } from './InteractivePortrait';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,55 +14,117 @@ export type ExperienceMode = 'cinematic' | 'static';
 
 function HeroCopy({ ready }: { ready: boolean }) {
   return (
-    <div className="hero-inner hero-grid">
-      <div className="hero-text">
-        <p className="eyebrow">Software Developer · AI &amp; Full-Stack Builder · Competitive Programmer</p>
-        <h1 className="hero-name" id="hero-title">
-          <SplitText text={profile.name} />
-        </h1>
-        <p className="hero-tagline">{profile.tagline}</p>
-        <p className="hero-copy">{profile.intro}</p>
-        <div className="hero-actions">
-          <Magnetic>
-            <a
-              className="btn btn--primary"
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId('projects');
-              }}
-            >
-              Explore My Work
-            </a>
-          </Magnetic>
-          <Magnetic>
-            <a
-              className="btn"
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToId('contact');
-              }}
-            >
-              Let&rsquo;s Connect
-            </a>
-          </Magnetic>
+    <div className="hero-editorial-shell">
+      <div className="hero-editorial-grid-bg" aria-hidden="true" />
+      <div className="hero-editorial-glow" aria-hidden="true" />
+
+      {/* Corner technical brackets */}
+      <span className="hero-bracket hero-bracket--tl" aria-hidden="true" />
+      <span className="hero-bracket hero-bracket--tr" aria-hidden="true" />
+      <span className="hero-bracket hero-bracket--bl" aria-hidden="true" />
+      <span className="hero-bracket hero-bracket--br" aria-hidden="true" />
+
+      <div className="hero-top-meta">
+        <div className="hero-coords" aria-hidden="true">
+          <span>25.5941° N</span>
+          <span>85.1376° E</span>
         </div>
-        <ul className="hero-social">
-          <li>
-            <a href={profile.github} target="_blank" rel="noreferrer" data-cursor>
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" data-cursor>
-              LinkedIn
-            </a>
-          </li>
-        </ul>
-        <p className="hero-meta">{profile.location} · Newton School of Technology, Rishihood University · Graduating 2030</p>
+        <a
+          className="hero-lets-talk"
+          href="#contact"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollToId('contact');
+          }}
+        >
+          <span className="hero-lets-talk-dot" aria-hidden="true" />
+          <span>LET&rsquo;S TALK..</span>
+          <span className="hero-lets-talk-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
-      <Mascot ready={ready} />
+
+      <div className="hero-inner hero-grid hero-grid--editorial">
+        {/* Left Identity Column */}
+        <div className="hero-text hero-col-left">
+          <p className="hero-kicker">
+            Software Developer · AI &amp; Full-Stack Builder · Competitive Programmer
+          </p>
+          <h1 className="hero-name hero-name--editorial" id="hero-title" aria-label="Dipanshu Raj">
+            <SplitText text="DIPANSHU" />
+            <span className="hero-name-line2">
+              <SplitText text="RAJ" />
+              <span className="hero-name-underscore" aria-hidden="true">_</span>
+            </span>
+          </h1>
+          <p className="hero-tagline hero-tagline--editorial">{profile.tagline}</p>
+          <div className="hero-accent-rule" aria-hidden="true" />
+
+          <div className="hero-actions">
+            <Magnetic>
+              <a
+                className="btn btn--primary"
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId('projects');
+                }}
+              >
+                Explore My Work
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                className="btn"
+                href="#contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId('contact');
+                }}
+              >
+                Let&rsquo;s Connect
+              </a>
+            </Magnetic>
+          </div>
+
+          <ul className="hero-social">
+            <li>
+              <a href={profile.github} target="_blank" rel="noreferrer" data-cursor>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" data-cursor>
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        {/* Center Dominant Particle Portrait */}
+        <div className="hero-col-center">
+          <InteractivePortrait ready={ready} />
+        </div>
+
+        {/* Right Editorial Bio Column */}
+        <div className="hero-col-right">
+          <span className="hero-crosshair" aria-hidden="true">+</span>
+          <p className="hero-bio-mono">
+            {profile.intro}
+            <span className="hero-bio-cursor" aria-hidden="true" />
+          </p>
+          <p className="hero-meta-compact">
+            {profile.location} · Newton School of Technology, Rishihood University · Graduating 2030
+          </p>
+        </div>
+      </div>
+
+      <div className="hero-bottom-meta" aria-hidden="true">
+        <span className="hero-pillar-line">
+          <span className="hero-pillar-dot" />
+          BUILD · LEARN · INNOVATE
+        </span>
+        <span className="hero-year-right">// 2026</span>
+      </div>
     </div>
   );
 }

@@ -645,6 +645,7 @@ export const certificates: Certificate[] = [
     skills: ['Game Design', 'Video Games'],
     description:
       'Physical certificate received for participating in Game On Night: Imagine the Impossible, conducted under the Google Student Ambassador Program at Rishihood University.',
+    image: '/assets/certificates/participation/game-on-night/game-on-night.jpg',
     verificationUrl: null,
   },
   {

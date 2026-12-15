@@ -1,14 +1,14 @@
 {
-  "lastSyncedAt": "2026-12-15T19:00:32.944Z",
+  "lastSyncedAt": "2026-12-15T20:44:43.123Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
     "handle": "raj_oops",
-    "rating": 1187,
-    "maxRating": 1187,
-    "rank": "newbie",
-    "maxRank": "newbie",
-    "contestsCount": 9,
+    "rating": 1267,
+    "maxRating": 1267,
+    "rank": "pupil",
+    "maxRank": "pupil",
+    "contestsCount": 11,
     "contests": [
       {
         "contestId": 2275,
@@ -90,6 +90,24 @@
         "newRating": 1187,
         "delta": 118,
         "timestamp": 1797008400
+      },
+      {
+        "contestId": 2293,
+        "contestName": "Educational Codeforces Round 197 (Rated for Div. 2)",
+        "rank": 4532,
+        "oldRating": 1187,
+        "newRating": 1190,
+        "delta": 3,
+        "timestamp": 1797266100
+      },
+      {
+        "contestId": 2297,
+        "contestName": "Codeforces Round 1141 (Div. 2)",
+        "rank": 2305,
+        "oldRating": 1190,
+        "newRating": 1267,
+        "delta": 77,
+        "timestamp": 1797352500
       }
     ],
     "currentStreak": 17,
@@ -229,15 +247,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1980066,
-    "totalSolved": 85,
+    "totalSolved": 86,
     "easySolved": 73,
-    "mediumSolved": 10,
+    "mediumSolved": 11,
     "hardSolved": 2,
-    "acceptedSubmissions": 120,
-    "totalCalendarSubmissions": 321,
-    "streak": 38,
-    "longestStreak": 38,
-    "totalActiveDays": 46,
+    "acceptedSubmissions": 121,
+    "totalCalendarSubmissions": 322,
+    "streak": 39,
+    "longestStreak": 39,
+    "totalActiveDays": 47,
     "activeYears": [
       2026
     ],
@@ -287,9 +305,16 @@
       "1796947200": 2,
       "1797033600": 1,
       "1797120000": 1,
-      "1797206400": 1
+      "1797206400": 1,
+      "1797292800": 1
     },
     "topSolved": [
+      {
+        "title": "Divide Two Integers",
+        "titleSlug": "divide-two-integers",
+        "difficulty": "Medium",
+        "timestamp": 1797361338
+      },
       {
         "title": "Maximum Product of Three Elements After One Replacement",
         "titleSlug": "maximum-product-of-three-elements-after-one-replacement",
@@ -313,12 +338,6 @@
         "titleSlug": "count-hills-and-valleys-in-an-array",
         "difficulty": "Easy",
         "timestamp": 1797277074
-      },
-      {
-        "title": "Sum of All Odd Length Subarrays",
-        "titleSlug": "sum-of-all-odd-length-subarrays",
-        "difficulty": "Easy",
-        "timestamp": 1797186100
       }
     ],
     "contest": null
