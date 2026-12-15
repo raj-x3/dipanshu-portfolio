@@ -257,6 +257,7 @@ export function Certificates() {
                   className="btn cert-modal-close"
                   onClick={() => setSelected(null)}
                   aria-label="Close certificate preview"
+                  data-cursor
                 >
                   Close ✕
                 </button>
@@ -308,13 +309,14 @@ export function Certificates() {
                         href={selected.verificationUrl}
                         target="_blank"
                         rel="noreferrer"
+                        data-cursor
                       >
                         Verify Certificate ↗
                       </a>
                     </Magnetic>
                   )}
                   {selected.image && (
-                    <a className="btn" href={selected.image} target="_blank" rel="noreferrer">
+                    <a className="btn" href={selected.image} target="_blank" rel="noreferrer" data-cursor>
                       Open original file ↗
                     </a>
                   )}
