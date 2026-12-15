@@ -124,6 +124,8 @@ export const projects: Project[] = [
       'Includes mood and pace filtering, a DOM-paginated reader with custom typography, bookmarks and colour-coded highlights, sequential progress tracking, and a personal library.',
     ],
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'Firebase', 'IndexedDB'],
+    image: '/assets/projects/leaf-note/leaf-note.png',
+    live: 'https://folio-room.onrender.com/',
     github: 'https://github.com/raj-x3/clone-and-conquer-team-kitkat',
   },
   {
@@ -180,6 +182,8 @@ export const projects: Project[] = [
       'AI chat application built with real-time AI streaming responses and a clean conversational interface.',
     ],
     tech: ['React', 'Vite', 'Express', 'AI Streaming'],
+    image: '/assets/projects/nova/nova.png',
+    live: 'https://nova-w0kg.onrender.com',
     github: 'https://github.com/raj-x3/nova',
   },
   {
@@ -343,6 +347,7 @@ export const hackathons: Hackathon[] = [
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Express', 'Firebase'],
     learned:
       'Delivering a polished, user-focused prototype with real DOM pagination and state persistence under hackathon timelines.',
+    liveUrl: 'https://folio-room.onrender.com/',
     repoUrl: 'https://github.com/raj-x3/clone-and-conquer-team-kitkat',
     certificateUrl: craftoraAchievement.verificationUrl,
   },

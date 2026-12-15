@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Reveal, SplitText, Magnetic } from '../components/primitives';
 import { certificates, type Certificate } from '../data/content';
 
@@ -226,99 +227,103 @@ export function Certificates() {
         </div>
       )}
 
-      {selected && (
-        <div
-          className="cert-modal-backdrop"
-          role="presentation"
-          onClick={() => setSelected(null)}
-        >
+      {selected &&
+        createPortal(
           <div
-            className="cert-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="cert-modal-title"
-            onClick={(e) => e.stopPropagation()}
+            className="cert-modal-backdrop"
+            data-lenis-prevent
+            role="presentation"
+            onClick={() => setSelected(null)}
           >
-            <div className="cert-modal-head">
-              <div>
-                <p className="project-kicker">
-                  {selected.proofType === 'physical' ? 'Physical Certificate' : selected.category} ·{' '}
-                  {selected.issuer}
-                  {selected.hostedBy ? ` · Hosted by ${selected.hostedBy}` : ''}
-                </p>
-                <h3 id="cert-modal-title">{selected.title}</h3>
-              </div>
-              <button
-                type="button"
-                className="btn cert-modal-close"
-                onClick={() => setSelected(null)}
-                aria-label="Close certificate preview"
-              >
-                Close ✕
-              </button>
-            </div>
-
-            <div className="cert-modal-media">
-              {selected.image && !isPdf(selected.image) ? (
-                <img src={selected.image} alt={`${selected.title} — ${selected.issuer}`} />
-              ) : selected.image && isPdf(selected.image) ? (
-                <iframe
-                  src={selected.image}
-                  title={`${selected.title} PDF`}
-                  className="cert-modal-pdf"
-                />
-              ) : (
-                <div className="cert-placeholder cert-placeholder--large">
-                  <span className="cert-placeholder-cat">
-                    {selected.proofType === 'physical'
-                      ? `Physical Certificate · ${selected.achievement}`
-                      : selected.achievement}
-                  </span>
-                  <span className="cert-placeholder-title">{selected.title}</span>
-                  <span className="cert-placeholder-note">
-                    {selected.proofType === 'physical'
-                      ? `Issued physically by ${selected.issuer}${selected.date ? ` (${selected.date})` : ''}. Original scan/photo can be placed in public/certificates/ and linked in src/data/content.ts.`
-                      : `Issued by ${selected.issuer}${selected.credentialId ? ` · Credential ID: ${selected.credentialId}` : ''}.`}
-                  </span>
+            <div
+              className="cert-modal"
+              data-lenis-prevent
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="cert-modal-title"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="cert-modal-head">
+                <div>
+                  <p className="project-kicker">
+                    {selected.proofType === 'physical' ? 'Physical Certificate' : selected.category} ·{' '}
+                    {selected.issuer}
+                    {selected.hostedBy ? ` · Hosted by ${selected.hostedBy}` : ''}
+                  </p>
+                  <h3 id="cert-modal-title">{selected.title}</h3>
                 </div>
-              )}
-            </div>
+                <button
+                  type="button"
+                  className="btn cert-modal-close"
+                  onClick={() => setSelected(null)}
+                  aria-label="Close certificate preview"
+                >
+                  Close ✕
+                </button>
+              </div>
 
-            <div className="cert-modal-foot">
-              <div className="cert-modal-info">
-                <p className="cert-modal-achievement">
-                  {selected.achievement}
-                  {selected.date ? ` · ${selected.date}` : ''}
-                  {selected.team ? ` · Team ${selected.team}` : ''}
-                </p>
-                <p className="cert-modal-desc">{selected.description}</p>
-                {selected.credentialId && (
-                  <p className="cert-cred-id">Credential ID: {selected.credentialId}</p>
+              <div className="cert-modal-media">
+                {selected.image && !isPdf(selected.image) ? (
+                  <img src={selected.image} alt={`${selected.title} — ${selected.issuer}`} />
+                ) : selected.image && isPdf(selected.image) ? (
+                  <iframe
+                    src={selected.image}
+                    title={`${selected.title} PDF`}
+                    className="cert-modal-pdf"
+                  />
+                ) : (
+                  <div className="cert-placeholder cert-placeholder--large">
+                    <span className="cert-placeholder-cat">
+                      {selected.proofType === 'physical'
+                        ? `Physical Certificate · ${selected.achievement}`
+                        : selected.achievement}
+                    </span>
+                    <span className="cert-placeholder-title">{selected.title}</span>
+                    <span className="cert-placeholder-note">
+                      {selected.proofType === 'physical'
+                        ? `Issued physically by ${selected.issuer}${selected.date ? ` (${selected.date})` : ''}. Original scan/photo can be placed in public/certificates/ and linked in src/data/content.ts.`
+                        : `Issued by ${selected.issuer}${selected.credentialId ? ` · Credential ID: ${selected.credentialId}` : ''}.`}
+                    </span>
+                  </div>
                 )}
               </div>
-              <div className="cert-modal-links">
-                {selected.verificationUrl && (
-                  <Magnetic>
-                    <a
-                      className="btn btn--primary"
-                      href={selected.verificationUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Verify Certificate ↗
+
+              <div className="cert-modal-foot">
+                <div className="cert-modal-info">
+                  <p className="cert-modal-achievement">
+                    {selected.achievement}
+                    {selected.date ? ` · ${selected.date}` : ''}
+                    {selected.team ? ` · Team ${selected.team}` : ''}
+                  </p>
+                  <p className="cert-modal-desc">{selected.description}</p>
+                  {selected.credentialId && (
+                    <p className="cert-cred-id">Credential ID: {selected.credentialId}</p>
+                  )}
+                </div>
+                <div className="cert-modal-links">
+                  {selected.verificationUrl && (
+                    <Magnetic>
+                      <a
+                        className="btn btn--primary"
+                        href={selected.verificationUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Verify Certificate ↗
+                      </a>
+                    </Magnetic>
+                  )}
+                  {selected.image && (
+                    <a className="btn" href={selected.image} target="_blank" rel="noreferrer">
+                      Open original file ↗
                     </a>
-                  </Magnetic>
-                )}
-                {selected.image && (
-                  <a className="btn" href={selected.image} target="_blank" rel="noreferrer">
-                    Open original file ↗
-                  </a>
-                )}
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </section>
   );
 }
