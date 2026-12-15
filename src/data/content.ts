@@ -182,7 +182,7 @@ export const projects: Project[] = [
       'AI chat application built with real-time AI streaming responses and a clean conversational interface.',
     ],
     tech: ['React', 'Vite', 'Express', 'AI Streaming'],
-    image: '/assets/projects/nova/nova.png',
+    image: '/assets/projects/nova/nova.jpg',
     live: 'https://nova-w0kg.onrender.com',
     github: 'https://github.com/raj-x3/nova',
   },
