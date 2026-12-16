@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-16T10:50:25.680Z",
+  "lastSyncedAt": "2026-12-16T20:42:13.191Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,16 +110,16 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 17,
-    "maxStreak": 17,
+    "currentStreak": 18,
+    "maxStreak": 18,
     "highestRatedSolved": {
       "name": "Equation",
       "index": "B",
       "contestId": 20,
       "rating": 2000
     },
-    "uniqueAcceptedSampled": 162,
-    "totalSubmissionsSampled": 271,
+    "uniqueAcceptedSampled": 163,
+    "totalSubmissionsSampled": 272,
     "dailySubmissions": {
       "1788220800": 2,
       "1788307200": 2,
@@ -174,9 +174,18 @@
       "1797033600": 1,
       "1797120000": 3,
       "1797206400": 4,
-      "1797292800": 3
+      "1797292800": 3,
+      "1797379200": 1
     },
     "recentAccepted": [
+      {
+        "name": "Numbers on the Board",
+        "index": "A",
+        "contestId": 2283,
+        "rating": 800,
+        "language": "Python 3",
+        "timestamp": 1797441729
+      },
       {
         "name": "Add and Protect (easy version)",
         "index": "D1",
@@ -232,14 +241,6 @@
         "rating": 800,
         "language": "Python 3",
         "timestamp": 1797169197
-      },
-      {
-        "name": "101",
-        "index": "C",
-        "contestId": 2259,
-        "rating": 1000,
-        "language": "Python 3",
-        "timestamp": 1797095834
       }
     ]
   },
@@ -247,15 +248,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1963726,
-    "totalSolved": 86,
-    "easySolved": 73,
+    "totalSolved": 87,
+    "easySolved": 74,
     "mediumSolved": 11,
     "hardSolved": 2,
-    "acceptedSubmissions": 121,
-    "totalCalendarSubmissions": 322,
-    "streak": 39,
-    "longestStreak": 39,
-    "totalActiveDays": 47,
+    "acceptedSubmissions": 122,
+    "totalCalendarSubmissions": 325,
+    "streak": 40,
+    "longestStreak": 40,
+    "totalActiveDays": 48,
     "activeYears": [
       2026
     ],
@@ -306,7 +307,8 @@
       "1797033600": 1,
       "1797120000": 1,
       "1797206400": 1,
-      "1797292800": 1
+      "1797292800": 1,
+      "1797379200": 3
     },
     "topSolved": [
       {
@@ -334,10 +336,10 @@
         "timestamp": 1796843373
       },
       {
-        "title": "Count Hills and Valleys in an Array",
-        "titleSlug": "count-hills-and-valleys-in-an-array",
+        "title": "Detect Capital",
+        "titleSlug": "detect-capital",
         "difficulty": "Easy",
-        "timestamp": 1797277074
+        "timestamp": 1797446078
       }
     ],
     "contest": null
