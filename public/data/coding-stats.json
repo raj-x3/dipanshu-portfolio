@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-17T12:15:02.499Z",
+  "lastSyncedAt": "2026-12-17T21:43:08.826Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,16 +110,16 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 18,
-    "maxStreak": 18,
+    "currentStreak": 19,
+    "maxStreak": 19,
     "highestRatedSolved": {
       "name": "Equation",
       "index": "B",
       "contestId": 20,
       "rating": 2000
     },
-    "uniqueAcceptedSampled": 163,
-    "totalSubmissionsSampled": 272,
+    "uniqueAcceptedSampled": 164,
+    "totalSubmissionsSampled": 273,
     "dailySubmissions": {
       "1788220800": 2,
       "1788307200": 2,
@@ -175,9 +175,18 @@
       "1797120000": 3,
       "1797206400": 4,
       "1797292800": 3,
-      "1797379200": 1
+      "1797379200": 1,
+      "1797465600": 1
     },
     "recentAccepted": [
+      {
+        "name": "farmpiggie and Subset Sum",
+        "index": "A",
+        "contestId": 2246,
+        "rating": 800,
+        "language": "Python 3",
+        "timestamp": 1797529626
+      },
       {
         "name": "Numbers on the Board",
         "index": "A",
@@ -233,14 +242,6 @@
         "rating": 900,
         "language": "Python 3",
         "timestamp": 1797191558
-      },
-      {
-        "name": "The Best Card",
-        "index": "A",
-        "contestId": 2253,
-        "rating": 800,
-        "language": "Python 3",
-        "timestamp": 1797169197
       }
     ]
   },
@@ -248,15 +249,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1948085,
-    "totalSolved": 87,
+    "totalSolved": 88,
     "easySolved": 74,
-    "mediumSolved": 11,
+    "mediumSolved": 12,
     "hardSolved": 2,
-    "acceptedSubmissions": 122,
-    "totalCalendarSubmissions": 325,
-    "streak": 40,
-    "longestStreak": 40,
-    "totalActiveDays": 48,
+    "acceptedSubmissions": 123,
+    "totalCalendarSubmissions": 327,
+    "streak": 41,
+    "longestStreak": 41,
+    "totalActiveDays": 49,
     "activeYears": [
       2026
     ],
@@ -308,9 +309,16 @@
       "1797120000": 1,
       "1797206400": 1,
       "1797292800": 1,
-      "1797379200": 3
+      "1797379200": 3,
+      "1797465600": 2
     },
     "topSolved": [
+      {
+        "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+        "titleSlug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+        "difficulty": "Medium",
+        "timestamp": 1797529825
+      },
       {
         "title": "Divide Two Integers",
         "titleSlug": "divide-two-integers",
@@ -328,12 +336,6 @@
         "titleSlug": "replace-elements-in-an-array",
         "difficulty": "Medium",
         "timestamp": 1797015747
-      },
-      {
-        "title": "Reverse Words in a String",
-        "titleSlug": "reverse-words-in-a-string",
-        "difficulty": "Medium",
-        "timestamp": 1796843373
       },
       {
         "title": "Detect Capital",
