@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-18T17:16:14.449Z",
+  "lastSyncedAt": "2026-12-18T21:30:18.097Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,16 +110,16 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 19,
-    "maxStreak": 19,
+    "currentStreak": 20,
+    "maxStreak": 20,
     "highestRatedSolved": {
       "name": "Equation",
       "index": "B",
       "contestId": 20,
       "rating": 2000
     },
-    "uniqueAcceptedSampled": 164,
-    "totalSubmissionsSampled": 273,
+    "uniqueAcceptedSampled": 165,
+    "totalSubmissionsSampled": 274,
     "dailySubmissions": {
       "1788220800": 2,
       "1788307200": 2,
@@ -176,9 +176,18 @@
       "1797206400": 4,
       "1797292800": 3,
       "1797379200": 1,
-      "1797465600": 1
+      "1797465600": 1,
+      "1797552000": 1
     },
     "recentAccepted": [
+      {
+        "name": "Optimal Purchase",
+        "index": "A",
+        "contestId": 2230,
+        "rating": 800,
+        "language": "Python 3",
+        "timestamp": 1797615866
+      },
       {
         "name": "farmpiggie and Subset Sum",
         "index": "A",
@@ -234,14 +243,6 @@
         "rating": null,
         "language": "Python 3",
         "timestamp": 1797259068
-      },
-      {
-        "name": "AB Balance",
-        "index": "A",
-        "contestId": 1606,
-        "rating": 900,
-        "language": "Python 3",
-        "timestamp": 1797191558
       }
     ]
   },
@@ -249,15 +250,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1932629,
-    "totalSolved": 88,
-    "easySolved": 74,
+    "totalSolved": 89,
+    "easySolved": 75,
     "mediumSolved": 12,
     "hardSolved": 2,
-    "acceptedSubmissions": 123,
-    "totalCalendarSubmissions": 327,
-    "streak": 41,
-    "longestStreak": 41,
-    "totalActiveDays": 49,
+    "acceptedSubmissions": 124,
+    "totalCalendarSubmissions": 328,
+    "streak": 42,
+    "longestStreak": 42,
+    "totalActiveDays": 50,
     "activeYears": [
       2026
     ],
@@ -310,7 +311,8 @@
       "1797206400": 1,
       "1797292800": 1,
       "1797379200": 3,
-      "1797465600": 2
+      "1797465600": 2,
+      "1797552000": 1
     },
     "topSolved": [
       {
@@ -338,10 +340,10 @@
         "timestamp": 1797015747
       },
       {
-        "title": "Detect Capital",
-        "titleSlug": "detect-capital",
+        "title": "To Lower Case",
+        "titleSlug": "to-lower-case",
         "difficulty": "Easy",
-        "timestamp": 1797446078
+        "timestamp": 1797616016
       }
     ],
     "contest": null
