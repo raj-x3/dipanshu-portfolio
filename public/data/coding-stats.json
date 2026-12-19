@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-19T11:23:47.327Z",
+  "lastSyncedAt": "2026-12-19T16:25:27.032Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,16 +110,16 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 20,
-    "maxStreak": 20,
+    "currentStreak": 21,
+    "maxStreak": 21,
     "highestRatedSolved": {
       "name": "Equation",
       "index": "B",
       "contestId": 20,
       "rating": 2000
     },
-    "uniqueAcceptedSampled": 165,
-    "totalSubmissionsSampled": 274,
+    "uniqueAcceptedSampled": 166,
+    "totalSubmissionsSampled": 276,
     "dailySubmissions": {
       "1788220800": 2,
       "1788307200": 2,
@@ -177,9 +177,18 @@
       "1797292800": 3,
       "1797379200": 1,
       "1797465600": 1,
-      "1797552000": 1
+      "1797552000": 1,
+      "1797638400": 2
     },
     "recentAccepted": [
+      {
+        "name": "Rhythmic String",
+        "index": "B",
+        "contestId": 2283,
+        "rating": 800,
+        "language": "Python 3",
+        "timestamp": 1797696216
+      },
       {
         "name": "Optimal Purchase",
         "index": "A",
@@ -235,14 +244,6 @@
         "rating": null,
         "language": "Python 3",
         "timestamp": 1797260164
-      },
-      {
-        "name": "Sticky Key",
-        "index": "A",
-        "contestId": 2293,
-        "rating": null,
-        "language": "Python 3",
-        "timestamp": 1797259068
       }
     ]
   },
@@ -250,15 +251,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1917367,
-    "totalSolved": 89,
-    "easySolved": 75,
+    "totalSolved": 90,
+    "easySolved": 76,
     "mediumSolved": 12,
     "hardSolved": 2,
-    "acceptedSubmissions": 124,
-    "totalCalendarSubmissions": 328,
-    "streak": 42,
-    "longestStreak": 42,
-    "totalActiveDays": 50,
+    "acceptedSubmissions": 126,
+    "totalCalendarSubmissions": 330,
+    "streak": 43,
+    "longestStreak": 43,
+    "totalActiveDays": 51,
     "activeYears": [
       2026
     ],
@@ -312,7 +313,8 @@
       "1797292800": 1,
       "1797379200": 3,
       "1797465600": 2,
-      "1797552000": 1
+      "1797552000": 1,
+      "1797638400": 2
     },
     "topSolved": [
       {
@@ -340,10 +342,10 @@
         "timestamp": 1797015747
       },
       {
-        "title": "To Lower Case",
-        "titleSlug": "to-lower-case",
+        "title": "Check If String Is a Prefix of Array",
+        "titleSlug": "check-if-string-is-a-prefix-of-array",
         "difficulty": "Easy",
-        "timestamp": 1797616016
+        "timestamp": 1797696410
       }
     ],
     "contest": null
