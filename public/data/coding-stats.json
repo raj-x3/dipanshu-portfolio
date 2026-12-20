@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-20T03:18:10.383Z",
+  "lastSyncedAt": "2026-12-20T11:29:55.278Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,16 +110,16 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 21,
-    "maxStreak": 21,
+    "currentStreak": 22,
+    "maxStreak": 22,
     "highestRatedSolved": {
       "name": "Equation",
       "index": "B",
       "contestId": 20,
       "rating": 2000
     },
-    "uniqueAcceptedSampled": 166,
-    "totalSubmissionsSampled": 276,
+    "uniqueAcceptedSampled": 167,
+    "totalSubmissionsSampled": 277,
     "dailySubmissions": {
       "1788220800": 2,
       "1788307200": 2,
@@ -178,9 +178,18 @@
       "1797379200": 1,
       "1797465600": 1,
       "1797552000": 1,
-      "1797638400": 2
+      "1797638400": 2,
+      "1797724800": 1
     },
     "recentAccepted": [
+      {
+        "name": "Min Max Game",
+        "index": "A",
+        "contestId": 2263,
+        "rating": 800,
+        "language": "Python 3",
+        "timestamp": 1797765663
+      },
       {
         "name": "Rhythmic String",
         "index": "B",
@@ -236,21 +245,13 @@
         "rating": null,
         "language": "Python 3",
         "timestamp": 1797345950
-      },
-      {
-        "name": "Divisibility and XOR",
-        "index": "B",
-        "contestId": 2293,
-        "rating": null,
-        "language": "Python 3",
-        "timestamp": 1797260164
       }
     ]
   },
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1917367,
+    "ranking": 1902341,
     "totalSolved": 90,
     "easySolved": 76,
     "mediumSolved": 12,
