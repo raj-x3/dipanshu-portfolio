@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-20T11:29:55.278Z",
+  "lastSyncedAt": "2026-12-20T16:41:28.946Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -252,15 +252,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1902341,
-    "totalSolved": 90,
-    "easySolved": 76,
+    "totalSolved": 91,
+    "easySolved": 77,
     "mediumSolved": 12,
     "hardSolved": 2,
-    "acceptedSubmissions": 126,
-    "totalCalendarSubmissions": 330,
-    "streak": 43,
-    "longestStreak": 43,
-    "totalActiveDays": 51,
+    "acceptedSubmissions": 127,
+    "totalCalendarSubmissions": 331,
+    "streak": 44,
+    "longestStreak": 44,
+    "totalActiveDays": 52,
     "activeYears": [
       2026
     ],
@@ -315,7 +315,8 @@
       "1797379200": 3,
       "1797465600": 2,
       "1797552000": 1,
-      "1797638400": 2
+      "1797638400": 2,
+      "1797724800": 1
     },
     "topSolved": [
       {
@@ -337,10 +338,10 @@
         "timestamp": 1797096613
       },
       {
-        "title": "Replace Elements in an Array",
-        "titleSlug": "replace-elements-in-an-array",
-        "difficulty": "Medium",
-        "timestamp": 1797015747
+        "title": "Longest Common Prefix",
+        "titleSlug": "longest-common-prefix",
+        "difficulty": "Easy",
+        "timestamp": 1797783112
       },
       {
         "title": "Check If String Is a Prefix of Array",
