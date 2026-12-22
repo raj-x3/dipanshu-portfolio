@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-22T05:57:02.748Z",
+  "lastSyncedAt": "2026-12-22T13:30:46.371Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,16 +110,16 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 23,
-    "maxStreak": 23,
+    "currentStreak": 24,
+    "maxStreak": 24,
     "highestRatedSolved": {
       "name": "Equation",
       "index": "B",
       "contestId": 20,
       "rating": 2000
     },
-    "uniqueAcceptedSampled": 168,
-    "totalSubmissionsSampled": 278,
+    "uniqueAcceptedSampled": 169,
+    "totalSubmissionsSampled": 280,
     "dailySubmissions": {
       "1788220800": 2,
       "1788307200": 2,
@@ -180,9 +180,18 @@
       "1797552000": 1,
       "1797638400": 2,
       "1797724800": 1,
-      "1797811200": 1
+      "1797811200": 1,
+      "1797897600": 2
     },
     "recentAccepted": [
+      {
+        "name": "Fashionable Array",
+        "index": "B",
+        "contestId": 2267,
+        "rating": 800,
+        "language": "Python 3",
+        "timestamp": 1797941682
+      },
       {
         "name": "15K4JR3B (Easy Version)",
         "index": "A1",
@@ -238,30 +247,22 @@
         "rating": null,
         "language": "Python 3",
         "timestamp": 1797347551
-      },
-      {
-        "name": "Cut by GCD",
-        "index": "B",
-        "contestId": 2297,
-        "rating": null,
-        "language": "Python 3",
-        "timestamp": 1797346418
       }
     ]
   },
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1887000,
-    "totalSolved": 92,
-    "easySolved": 78,
+    "ranking": 1872310,
+    "totalSolved": 93,
+    "easySolved": 79,
     "mediumSolved": 12,
     "hardSolved": 2,
-    "acceptedSubmissions": 129,
-    "totalCalendarSubmissions": 333,
-    "streak": 45,
-    "longestStreak": 45,
-    "totalActiveDays": 53,
+    "acceptedSubmissions": 130,
+    "totalCalendarSubmissions": 334,
+    "streak": 46,
+    "longestStreak": 46,
+    "totalActiveDays": 54,
     "activeYears": [
       2026
     ],
@@ -318,7 +319,8 @@
       "1797552000": 1,
       "1797638400": 2,
       "1797724800": 1,
-      "1797811200": 2
+      "1797811200": 2,
+      "1797897600": 1
     },
     "topSolved": [
       {
@@ -334,10 +336,10 @@
         "timestamp": 1797361338
       },
       {
-        "title": "Maximum Product of Three Elements After One Replacement",
-        "titleSlug": "maximum-product-of-three-elements-after-one-replacement",
-        "difficulty": "Medium",
-        "timestamp": 1797096613
+        "title": "Keep Multiplying Found Values by Two",
+        "titleSlug": "keep-multiplying-found-values-by-two",
+        "difficulty": "Easy",
+        "timestamp": 1797942896
       },
       {
         "title": "Find the Middle Index in Array",
