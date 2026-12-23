@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-23T12:59:52.060Z",
+  "lastSyncedAt": "2026-12-23T22:29:42.670Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -254,15 +254,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1857867,
-    "totalSolved": 93,
-    "easySolved": 79,
+    "totalSolved": 94,
+    "easySolved": 80,
     "mediumSolved": 12,
     "hardSolved": 2,
-    "acceptedSubmissions": 130,
-    "totalCalendarSubmissions": 334,
-    "streak": 46,
-    "longestStreak": 46,
-    "totalActiveDays": 54,
+    "acceptedSubmissions": 131,
+    "totalCalendarSubmissions": 335,
+    "streak": 47,
+    "longestStreak": 47,
+    "totalActiveDays": 55,
     "activeYears": [
       2026
     ],
@@ -320,7 +320,8 @@
       "1797638400": 2,
       "1797724800": 1,
       "1797811200": 2,
-      "1797897600": 1
+      "1797897600": 1,
+      "1797984000": 1
     },
     "topSolved": [
       {
@@ -336,6 +337,12 @@
         "timestamp": 1797361338
       },
       {
+        "title": "Largest Triangle Area",
+        "titleSlug": "largest-triangle-area",
+        "difficulty": "Easy",
+        "timestamp": 1798035234
+      },
+      {
         "title": "Keep Multiplying Found Values by Two",
         "titleSlug": "keep-multiplying-found-values-by-two",
         "difficulty": "Easy",
@@ -346,12 +353,6 @@
         "titleSlug": "find-the-middle-index-in-array",
         "difficulty": "Easy",
         "timestamp": 1797865982
-      },
-      {
-        "title": "Longest Common Prefix",
-        "titleSlug": "longest-common-prefix",
-        "difficulty": "Easy",
-        "timestamp": 1797783112
       }
     ],
     "contest": null
