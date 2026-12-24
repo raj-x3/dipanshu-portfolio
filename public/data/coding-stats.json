@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-23T22:29:42.670Z",
+  "lastSyncedAt": "2026-12-24T04:36:51.953Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -110,7 +110,7 @@
         "timestamp": 1797352500
       }
     ],
-    "currentStreak": 24,
+    "currentStreak": 0,
     "maxStreak": 24,
     "highestRatedSolved": {
       "name": "Equation",
