@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-26T04:14:47.522Z",
+  "lastSyncedAt": "2026-12-26T12:17:58.887Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -253,7 +253,7 @@
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1814970,
+    "ranking": 1815597,
     "totalSolved": 96,
     "easySolved": 82,
     "mediumSolved": 12,
