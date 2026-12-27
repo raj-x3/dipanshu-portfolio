@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-27T03:54:49.803Z",
+  "lastSyncedAt": "2026-12-27T12:32:18.424Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -253,10 +253,10 @@
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1815597,
-    "totalSolved": 105,
-    "easySolved": 89,
-    "mediumSolved": 14,
+    "ranking": 1657095,
+    "totalSolved": 107,
+    "easySolved": 90,
+    "mediumSolved": 15,
     "hardSolved": 2,
     "acceptedSubmissions": 145,
     "totalCalendarSubmissions": 350,
@@ -329,6 +329,12 @@
     },
     "topSolved": [
       {
+        "title": "Permutation Difference Between Two Strings II",
+        "titleSlug": "permutation-difference-between-two-strings-ii",
+        "difficulty": "Medium",
+        "timestamp": 1798340228
+      },
+      {
         "title": "Top K Frequent Elements",
         "titleSlug": "top-k-frequent-elements",
         "difficulty": "Medium",
@@ -341,22 +347,16 @@
         "timestamp": 1798309898
       },
       {
-        "title": "Replace Elements in an Array",
-        "titleSlug": "replace-elements-in-an-array",
-        "difficulty": "Medium",
-        "timestamp": 1798294962
-      },
-      {
         "title": "Traffic Signal Color",
         "titleSlug": "traffic-signal-color",
         "difficulty": "Easy",
         "timestamp": 1798340997
       },
       {
-        "title": "Find the Highest Altitude",
-        "titleSlug": "find-the-highest-altitude",
+        "title": "Maximum Reachable Level",
+        "titleSlug": "maximum-reachable-level",
         "difficulty": "Easy",
-        "timestamp": 1798316242
+        "timestamp": 1798339562
       }
     ],
     "contest": null
