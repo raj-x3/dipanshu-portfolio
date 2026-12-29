@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-29T14:25:49.963Z",
+  "lastSyncedAt": "2026-12-29T22:59:29.903Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -244,7 +244,7 @@
         "name": "Add and Protect (easy version)",
         "index": "D1",
         "contestId": 2297,
-        "rating": null,
+        "rating": 1600,
         "language": "Python 3",
         "timestamp": 1797347551
       }
@@ -254,15 +254,15 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1645431,
-    "totalSolved": 108,
-    "easySolved": 90,
+    "totalSolved": 109,
+    "easySolved": 91,
     "mediumSolved": 16,
     "hardSolved": 2,
-    "acceptedSubmissions": 146,
-    "totalCalendarSubmissions": 351,
-    "streak": 52,
-    "longestStreak": 52,
-    "totalActiveDays": 60,
+    "acceptedSubmissions": 147,
+    "totalCalendarSubmissions": 352,
+    "streak": 53,
+    "longestStreak": 53,
+    "totalActiveDays": 61,
     "activeYears": [
       2026
     ],
@@ -326,7 +326,8 @@
       "1798156800": 1,
       "1798243200": 10,
       "1798329600": 3,
-      "1798416000": 1
+      "1798416000": 1,
+      "1798502400": 1
     },
     "topSolved": [
       {
@@ -354,10 +355,10 @@
         "timestamp": 1798309898
       },
       {
-        "title": "Traffic Signal Color",
-        "titleSlug": "traffic-signal-color",
+        "title": "Remove All Adjacent Duplicates In String",
+        "titleSlug": "remove-all-adjacent-duplicates-in-string",
         "difficulty": "Easy",
-        "timestamp": 1798340997
+        "timestamp": 1798569838
       }
     ],
     "contest": null
