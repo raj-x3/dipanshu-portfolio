@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T04:39:39.187Z",
+  "lastSyncedAt": "2026-12-30T13:33:11.052Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -253,16 +253,16 @@
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1645431,
-    "totalSolved": 109,
-    "easySolved": 91,
+    "ranking": 1633274,
+    "totalSolved": 116,
+    "easySolved": 98,
     "mediumSolved": 16,
     "hardSolved": 2,
-    "acceptedSubmissions": 147,
-    "totalCalendarSubmissions": 352,
-    "streak": 53,
-    "longestStreak": 53,
-    "totalActiveDays": 61,
+    "acceptedSubmissions": 155,
+    "totalCalendarSubmissions": 362,
+    "streak": 54,
+    "longestStreak": 54,
+    "totalActiveDays": 62,
     "activeYears": [
       2026
     ],
@@ -327,7 +327,8 @@
       "1798243200": 10,
       "1798329600": 3,
       "1798416000": 1,
-      "1798502400": 1
+      "1798502400": 1,
+      "1798588800": 10
     },
     "topSolved": [
       {
@@ -337,28 +338,28 @@
         "timestamp": 1798488862
       },
       {
-        "title": "Permutation Difference Between Two Strings II",
-        "titleSlug": "permutation-difference-between-two-strings-ii",
-        "difficulty": "Medium",
-        "timestamp": 1798340228
-      },
-      {
-        "title": "Top K Frequent Elements",
-        "titleSlug": "top-k-frequent-elements",
-        "difficulty": "Medium",
-        "timestamp": 1798310352
-      },
-      {
-        "title": "Group Anagrams",
-        "titleSlug": "group-anagrams",
-        "difficulty": "Medium",
-        "timestamp": 1798309898
-      },
-      {
-        "title": "Remove All Adjacent Duplicates In String",
-        "titleSlug": "remove-all-adjacent-duplicates-in-string",
+        "title": "Number of Students Doing Homework at a Given Time",
+        "titleSlug": "number-of-students-doing-homework-at-a-given-time",
         "difficulty": "Easy",
-        "timestamp": 1798569838
+        "timestamp": 1798637489
+      },
+      {
+        "title": "Consecutive Characters",
+        "titleSlug": "consecutive-characters",
+        "difficulty": "Easy",
+        "timestamp": 1798636568
+      },
+      {
+        "title": "Destination City",
+        "titleSlug": "destination-city",
+        "difficulty": "Easy",
+        "timestamp": 1798636281
+      },
+      {
+        "title": "Check If All 1's Are at Least Length K Places Away",
+        "titleSlug": "check-if-all-1s-are-at-least-length-k-places-away",
+        "difficulty": "Easy",
+        "timestamp": 1798635835
       }
     ],
     "contest": null
