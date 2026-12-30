@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T13:33:11.052Z",
+  "lastSyncedAt": "2026-12-30T23:12:09.152Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -254,12 +254,12 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1633274,
-    "totalSolved": 116,
-    "easySolved": 98,
+    "totalSolved": 120,
+    "easySolved": 102,
     "mediumSolved": 16,
     "hardSolved": 2,
-    "acceptedSubmissions": 155,
-    "totalCalendarSubmissions": 362,
+    "acceptedSubmissions": 161,
+    "totalCalendarSubmissions": 370,
     "streak": 54,
     "longestStreak": 54,
     "totalActiveDays": 62,
@@ -328,38 +328,38 @@
       "1798329600": 3,
       "1798416000": 1,
       "1798502400": 1,
-      "1798588800": 10
+      "1798588800": 18
     },
     "topSolved": [
       {
-        "title": "Minimum Lights to Illuminate a Road",
-        "titleSlug": "minimum-lights-to-illuminate-a-road",
-        "difficulty": "Medium",
-        "timestamp": 1798488862
+        "title": "Transpose Matrix",
+        "titleSlug": "transpose-matrix",
+        "difficulty": "Easy",
+        "timestamp": 1798662616
       },
       {
-        "title": "Number of Students Doing Homework at a Given Time",
-        "titleSlug": "number-of-students-doing-homework-at-a-given-time",
+        "title": "Merge Sorted Array",
+        "titleSlug": "merge-sorted-array",
         "difficulty": "Easy",
-        "timestamp": 1798637489
+        "timestamp": 1798657873
       },
       {
-        "title": "Consecutive Characters",
-        "titleSlug": "consecutive-characters",
+        "title": "Largest Positive Integer That Exists With Its Negative",
+        "titleSlug": "largest-positive-integer-that-exists-with-its-negative",
         "difficulty": "Easy",
-        "timestamp": 1798636568
+        "timestamp": 1798655021
       },
       {
-        "title": "Destination City",
-        "titleSlug": "destination-city",
+        "title": "Minimum Common Value",
+        "titleSlug": "minimum-common-value",
         "difficulty": "Easy",
-        "timestamp": 1798636281
+        "timestamp": 1798654169
       },
       {
-        "title": "Check If All 1's Are at Least Length K Places Away",
-        "titleSlug": "check-if-all-1s-are-at-least-length-k-places-away",
+        "title": "Reverse String",
+        "titleSlug": "reverse-string",
         "difficulty": "Easy",
-        "timestamp": 1798635835
+        "timestamp": 1798653887
       }
     ],
     "contest": null
