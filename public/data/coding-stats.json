@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T04:45:06.687Z",
+  "lastSyncedAt": "2026-12-31T13:47:39.431Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -253,16 +253,16 @@
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1633274,
-    "totalSolved": 120,
-    "easySolved": 102,
+    "ranking": 1503901,
+    "totalSolved": 121,
+    "easySolved": 103,
     "mediumSolved": 16,
     "hardSolved": 2,
-    "acceptedSubmissions": 161,
-    "totalCalendarSubmissions": 370,
-    "streak": 54,
-    "longestStreak": 54,
-    "totalActiveDays": 62,
+    "acceptedSubmissions": 162,
+    "totalCalendarSubmissions": 371,
+    "streak": 55,
+    "longestStreak": 55,
+    "totalActiveDays": 63,
     "activeYears": [
       2026
     ],
@@ -328,9 +328,16 @@
       "1798329600": 3,
       "1798416000": 1,
       "1798502400": 1,
-      "1798588800": 18
+      "1798588800": 18,
+      "1798675200": 1
     },
     "topSolved": [
+      {
+        "title": "Find Center of Star Graph",
+        "titleSlug": "find-center-of-star-graph",
+        "difficulty": "Easy",
+        "timestamp": 1798719647
+      },
       {
         "title": "Transpose Matrix",
         "titleSlug": "transpose-matrix",
@@ -354,12 +361,6 @@
         "titleSlug": "minimum-common-value",
         "difficulty": "Easy",
         "timestamp": 1798654169
-      },
-      {
-        "title": "Reverse String",
-        "titleSlug": "reverse-string",
-        "difficulty": "Easy",
-        "timestamp": 1798653887
       }
     ],
     "contest": null
