@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T13:47:39.431Z",
+  "lastSyncedAt": "2026-12-31T23:03:24.484Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -254,12 +254,12 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1503901,
-    "totalSolved": 121,
-    "easySolved": 103,
-    "mediumSolved": 16,
+    "totalSolved": 128,
+    "easySolved": 105,
+    "mediumSolved": 21,
     "hardSolved": 2,
-    "acceptedSubmissions": 162,
-    "totalCalendarSubmissions": 371,
+    "acceptedSubmissions": 170,
+    "totalCalendarSubmissions": 379,
     "streak": 55,
     "longestStreak": 55,
     "totalActiveDays": 63,
@@ -329,38 +329,38 @@
       "1798416000": 1,
       "1798502400": 1,
       "1798588800": 18,
-      "1798675200": 1
+      "1798675200": 9
     },
     "topSolved": [
       {
-        "title": "Find Center of Star Graph",
-        "titleSlug": "find-center-of-star-graph",
-        "difficulty": "Easy",
-        "timestamp": 1798719647
+        "title": "Longest Substring Without Repeating Characters",
+        "titleSlug": "longest-substring-without-repeating-characters",
+        "difficulty": "Medium",
+        "timestamp": 1798750423
       },
       {
-        "title": "Transpose Matrix",
-        "titleSlug": "transpose-matrix",
-        "difficulty": "Easy",
-        "timestamp": 1798662616
+        "title": "Removing Minimum and Maximum From Array",
+        "titleSlug": "removing-minimum-and-maximum-from-array",
+        "difficulty": "Medium",
+        "timestamp": 1798749198
       },
       {
-        "title": "Merge Sorted Array",
-        "titleSlug": "merge-sorted-array",
-        "difficulty": "Easy",
-        "timestamp": 1798657873
+        "title": "Maximum Product Subarray",
+        "titleSlug": "maximum-product-subarray",
+        "difficulty": "Medium",
+        "timestamp": 1798748725
       },
       {
-        "title": "Largest Positive Integer That Exists With Its Negative",
-        "titleSlug": "largest-positive-integer-that-exists-with-its-negative",
-        "difficulty": "Easy",
-        "timestamp": 1798655021
+        "title": "Maximum Subarray",
+        "titleSlug": "maximum-subarray",
+        "difficulty": "Medium",
+        "timestamp": 1798748041
       },
       {
-        "title": "Minimum Common Value",
-        "titleSlug": "minimum-common-value",
-        "difficulty": "Easy",
-        "timestamp": 1798654169
+        "title": "Majority Element II",
+        "titleSlug": "majority-element-ii",
+        "difficulty": "Medium",
+        "timestamp": 1798747979
       }
     ],
     "contest": null
