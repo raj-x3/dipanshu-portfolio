@@ -1,8 +1,8 @@
 {
-  "lastSyncedAt": "2027-01-01T14:23:06.556Z",
+  "lastSyncedAt": "2027-01-01T23:09:42.852Z",
   "syncIntervalHours": 6,
   "codeforces": {
-    "status": "LIVE",
+    "status": "CACHED",
     "handle": "raj_oops",
     "rating": 1267,
     "maxRating": 1267,
@@ -254,12 +254,12 @@
     "status": "LIVE",
     "username": "raj_oops",
     "ranking": 1409234,
-    "totalSolved": 129,
+    "totalSolved": 133,
     "easySolved": 106,
-    "mediumSolved": 21,
+    "mediumSolved": 25,
     "hardSolved": 2,
-    "acceptedSubmissions": 171,
-    "totalCalendarSubmissions": 380,
+    "acceptedSubmissions": 175,
+    "totalCalendarSubmissions": 385,
     "streak": 56,
     "longestStreak": 56,
     "totalActiveDays": 64,
@@ -331,38 +331,38 @@
       "1798502400": 1,
       "1798588800": 18,
       "1798675200": 9,
-      "1798761600": 1
+      "1798761600": 6
     },
     "topSolved": [
+      {
+        "title": "4Sum",
+        "titleSlug": "4sum",
+        "difficulty": "Medium",
+        "timestamp": 1798832124
+      },
+      {
+        "title": "3Sum",
+        "titleSlug": "3sum",
+        "difficulty": "Medium",
+        "timestamp": 1798831231
+      },
+      {
+        "title": "Sort Colors",
+        "titleSlug": "sort-colors",
+        "difficulty": "Medium",
+        "timestamp": 1798830523
+      },
+      {
+        "title": "Minimum Size Subarray Sum",
+        "titleSlug": "minimum-size-subarray-sum",
+        "difficulty": "Medium",
+        "timestamp": 1798822880
+      },
       {
         "title": "Longest Substring Without Repeating Characters",
         "titleSlug": "longest-substring-without-repeating-characters",
         "difficulty": "Medium",
         "timestamp": 1798750423
-      },
-      {
-        "title": "Removing Minimum and Maximum From Array",
-        "titleSlug": "removing-minimum-and-maximum-from-array",
-        "difficulty": "Medium",
-        "timestamp": 1798749198
-      },
-      {
-        "title": "Maximum Product Subarray",
-        "titleSlug": "maximum-product-subarray",
-        "difficulty": "Medium",
-        "timestamp": 1798748725
-      },
-      {
-        "title": "Maximum Subarray",
-        "titleSlug": "maximum-subarray",
-        "difficulty": "Medium",
-        "timestamp": 1798748041
-      },
-      {
-        "title": "Majority Element II",
-        "titleSlug": "majority-element-ii",
-        "difficulty": "Medium",
-        "timestamp": 1798747979
       }
     ],
     "contest": null
