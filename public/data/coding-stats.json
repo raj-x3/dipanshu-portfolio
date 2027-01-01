@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T04:59:25.176Z",
+  "lastSyncedAt": "2027-01-01T14:23:06.556Z",
   "syncIntervalHours": 6,
   "codeforces": {
     "status": "LIVE",
@@ -253,18 +253,19 @@
   "leetcode": {
     "status": "LIVE",
     "username": "raj_oops",
-    "ranking": 1503901,
-    "totalSolved": 128,
-    "easySolved": 105,
+    "ranking": 1409234,
+    "totalSolved": 129,
+    "easySolved": 106,
     "mediumSolved": 21,
     "hardSolved": 2,
-    "acceptedSubmissions": 170,
-    "totalCalendarSubmissions": 379,
-    "streak": 55,
-    "longestStreak": 55,
-    "totalActiveDays": 63,
+    "acceptedSubmissions": 171,
+    "totalCalendarSubmissions": 380,
+    "streak": 56,
+    "longestStreak": 56,
+    "totalActiveDays": 64,
     "activeYears": [
-      2026
+      2026,
+      2027
     ],
     "submissionCalendar": {
       "1787270400": 47,
@@ -329,7 +330,8 @@
       "1798416000": 1,
       "1798502400": 1,
       "1798588800": 18,
-      "1798675200": 9
+      "1798675200": 9,
+      "1798761600": 1
     },
     "topSolved": [
       {
